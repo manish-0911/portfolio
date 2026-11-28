@@ -333,7 +333,7 @@
           <ul class="chips"><li class="c-ops">GitHub</li><li class="c-compute">AWS Amplify</li><li class="c-net">Route 53</li><li class="c-sec">ACM</li></ul>
         </div>
         <p class="case-p">Connected GitHub repositories to Amplify so every push to the main branch builds and goes live automatically,
-          with a custom domain on Route 53 and HTTPS from ACM. <strong>This portfolio is hosted the same way.</strong></p>
+          with a custom domain on Route 53 and HTTPS from ACM. This portfolio started out on Amplify before I rebuilt the hosting myself with Terraform (below).</p>
         <figure class="diagram" aria-labelledby="d-amp">
           <figcaption id="d-amp">Amplify hosting flow</figcaption>
           <div class="diagram-scroll">
@@ -357,6 +357,73 @@
               <text class="n-body" x="664" y="124">✓  Preview URL for every pull request</text>
               <text class="n-body" x="664" y="152">✓  HTTPS via ACM on a custom domain</text>
               <text class="n-body" x="664" y="180">✓  No servers to patch or scale</text>
+            </svg>
+          </div>
+        </figure>
+      </article>
+
+      <!-- ---------- CASE 5: THIS SITE ---------- -->
+      <article class="case reveal" id="this-site">
+        <div class="case-head">
+          <span class="case-kicker">Open source · Infrastructure as Code</span>
+          <h3>How this site is built: serverless, in Terraform</h3>
+          <ul class="chips"><li class="c-ops">Terraform</li><li class="c-ops">GitHub Actions</li><li class="c-sec">IAM OIDC</li><li class="c-net">CloudFront</li><li class="c-data">S3</li><li class="c-net">API Gateway</li><li class="c-compute">Lambda</li><li class="c-data">DynamoDB</li><li class="c-ops">X-Ray</li><li class="c-ops">AWS Budgets</li></ul>
+        </div>
+        <div class="case-grid">
+          <div>
+            <h4>What I built</h4>
+            <ul class="ticks">
+              <li><strong>Private S3 bucket behind CloudFront</strong> with Origin Access Control: no public bucket, HTTPS only, and AWS security headers on every response.</li>
+              <li><strong>Keyless CI/CD:</strong> GitHub Actions signs in to AWS with OIDC and a role that can only sync this bucket and invalidate this distribution, scoped to the <code>main</code> branch.</li>
+              <li><strong>A small live API:</strong> CloudFront routes <code>/api/*</code> to API Gateway → Lambda → DynamoDB, serving the visitor counter in the footer of this page.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Guardrails</h4>
+            <ul class="ticks">
+              <li>Every resource is defined in Terraform and checked by CI (<code>fmt</code> and <code>validate</code>) on each change.</li>
+              <li>Least-privilege IAM, encryption at rest, versioned deploys for rollback, and throttled API routes.</li>
+              <li><strong>Cost:</strong> about $0/month, with an AWS Budgets alert if spend heads past $2.</li>
+            </ul>
+            <p class="case-links"><a class="btn sm" href="https://github.com/manish-0911/portfolio" target="_blank" rel="noopener">View the code on GitHub ↗</a></p>
+          </div>
+        </div>
+        <figure class="diagram" aria-labelledby="d-site">
+          <figcaption id="d-site">This site's architecture</figcaption>
+          <div class="diagram-scroll">
+            <svg viewBox="0 0 1000 420" role="img" aria-label="CI/CD: GitHub to GitHub Actions, which assumes an IAM deploy role via OIDC, syncs files to S3 and invalidates CloudFront. Request path: users to optional Route 53 to CloudFront, which serves static files from a private S3 bucket and routes /api to API Gateway, Lambda and DynamoDB. Everything is defined in Terraform with an AWS Budgets alert.">
+              <defs><marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+              <rect class="lane" x="20" y="12" width="960" height="84" rx="12"/><text class="lane-label" x="36" y="34">CI/CD</text>
+              <g class="node ops"><rect x="120" y="30" width="140" height="52" rx="10"/><text class="n-name" x="190" y="52">GitHub</text><text class="n-sub" x="190" y="69">push to main</text></g>
+              <g class="node ops"><rect x="310" y="30" width="160" height="52" rx="10"/><text class="n-name" x="390" y="52">GitHub Actions</text><text class="n-sub" x="390" y="69">OIDC · no stored keys</text></g>
+              <g class="node sec"><rect x="520" y="30" width="160" height="52" rx="10"/><text class="n-name" x="600" y="52">IAM deploy role</text><text class="n-sub" x="600" y="69">this bucket + CDN only</text></g>
+              <path class="flow" d="M260,56 H308" marker-end="url(#ah5)"/>
+              <path class="flow" d="M470,56 H518" marker-end="url(#ah5)"/>
+              <text class="n-sub" x="494" y="48">assume</text>
+              <path class="flow dash" d="M570,82 V138" marker-end="url(#ah5)"/>
+              <text class="n-sub start" x="578" y="114">s3 sync</text>
+              <path class="flow dash" d="M370,82 V178" marker-end="url(#ah5)"/>
+              <text class="n-sub start" x="378" y="134">invalidate</text>
+
+              <g class="node"><rect x="20" y="200" width="100" height="52" rx="10"/><text class="n-name" x="70" y="222">Users</text><text class="n-sub" x="70" y="239">browser</text></g>
+              <g class="node net"><rect x="150" y="200" width="110" height="52" rx="10"/><text class="n-name" x="205" y="222">Route 53</text><text class="n-sub" x="205" y="239">optional domain</text></g>
+              <g class="node net"><rect x="290" y="180" width="160" height="92" rx="10"/><text class="n-name" x="370" y="206">CloudFront</text><text class="n-sub" x="370" y="223">HTTPS · security headers</text>
+                <rect class="chip-sec" x="305" y="235" width="130" height="24" rx="6"/><text class="n-chip" x="370" y="251">OAC · 2 origins</text></g>
+              <g class="node data"><rect x="500" y="140" width="140" height="52" rx="10"/><text class="n-name" x="570" y="162">Amazon S3</text><text class="n-sub" x="570" y="179">private · versioned</text></g>
+              <g class="node net"><rect x="500" y="262" width="140" height="52" rx="10"/><text class="n-name" x="570" y="284">API Gateway</text><text class="n-sub" x="570" y="301">HTTP API · throttled</text></g>
+              <g class="node compute"><rect x="680" y="262" width="120" height="52" rx="10"/><text class="n-name" x="740" y="284">Lambda</text><text class="n-sub" x="740" y="301">Python · X-Ray</text></g>
+              <g class="node data"><rect x="840" y="262" width="140" height="52" rx="10"/><text class="n-name" x="910" y="284">DynamoDB</text><text class="n-sub" x="910" y="301">visit counter</text></g>
+              <path class="flow" d="M120,226 H148" marker-end="url(#ah5)"/>
+              <path class="flow" d="M260,226 H288" marker-end="url(#ah5)"/>
+              <path class="flow" d="M450,212 C474,212 476,166 498,166" marker-end="url(#ah5)"/>
+              <path class="flow" d="M450,240 C474,240 476,288 498,288" marker-end="url(#ah5)"/>
+              <text class="n-sub start" x="478" y="155">/*</text>
+              <text class="n-sub start" x="462" y="314">/api/*</text>
+              <path class="flow" d="M640,288 H678" marker-end="url(#ah5)"/>
+              <path class="flow" d="M800,288 H838" marker-end="url(#ah5)"/>
+
+              <rect class="obs" x="20" y="364" width="960" height="42" rx="10"/>
+              <text class="n-name" x="500" y="390">Terraform: every box above is code · AWS Budgets alert at $2/month</text>
             </svg>
           </div>
         </figure>
@@ -459,7 +526,8 @@
   </main>
 
   <footer class="site-footer container">
-    <p>© <span id="year">2026</span> Manish Kumar · Hosted on AWS Amplify with Route 53 &amp; ACM · No servers were harmed.</p>
+    <p>© <span id="year">2026</span> Manish Kumar · Built with Terraform on S3, CloudFront, API Gateway, Lambda &amp; DynamoDB · No servers were harmed.</p>
+    <p class="visits" hidden><span class="dot"></span> <span id="visit-count">0</span> visits, counted live by <a href="#this-site">this API</a></p>
   </footer>
 
   <script src="/script.js" defer></script>

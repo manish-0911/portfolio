@@ -88,6 +88,27 @@
     });
   }
 
+  // Live visitor counter (CloudFront /api/* -> API Gateway -> Lambda -> DynamoDB).
+  // Counts once per browser session; stays hidden if the API isn't there (local preview, Amplify).
+  var vc = document.getElementById('visit-count');
+  if (vc && window.fetch && location.protocol === 'https:') {
+    var counted = false;
+    try { counted = sessionStorage.getItem('counted') === '1'; } catch (e) {}
+    fetch('/api/visits', { method: counted ? 'GET' : 'POST' })
+      .then(function (r) {
+        var type = r.headers.get('content-type') || '';
+        if (!r.ok || type.indexOf('json') === -1) throw new Error('no api');
+        return r.json();
+      })
+      .then(function (d) {
+        if (typeof d.visits !== 'number') return;
+        vc.textContent = d.visits.toLocaleString('en-IN');
+        vc.closest('.visits').hidden = false;
+        try { sessionStorage.setItem('counted', '1'); } catch (e) {}
+      })
+      .catch(function () {});
+  }
+
   // Reveal on scroll
   var items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) {

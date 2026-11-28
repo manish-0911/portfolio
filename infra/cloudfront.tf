@@ -1,0 +1,102 @@
+locals {
+  use_domain   = var.domain_name != ""
+  s3_origin_id = "s3-site"
+  api_origin   = "api-gateway"
+  api_domain   = replace(aws_apigatewayv2_api.visits.api_endpoint, "https://", "")
+}
+
+# AWS managed policies (stable IDs, documented by AWS)
+locals {
+  cache_policy_optimized     = "658327ea-f89d-4fab-a63d-7e88639e58f6" # CachingOptimized
+  cache_policy_disabled      = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad" # CachingDisabled
+  origin_req_all_except_host = "b689b0a8-53d0-40ab-baf2-68738e2966ac" # AllViewerExceptHostHeader
+  response_headers_security  = "67f7725c-6f97-4210-82d7-5512b31e9d03" # SecurityHeadersPolicy
+}
+
+resource "aws_cloudfront_origin_access_control" "site" {
+  name                              = "${var.project_name}-oac"
+  description                       = "CloudFront access to the private site bucket"
+  origin_access_control_origin_type = "s3"
+  signing_behavior                  = "always"
+  signing_protocol                  = "sigv4"
+}
+
+resource "aws_cloudfront_distribution" "site" {
+  enabled             = true
+  is_ipv6_enabled     = true
+  http_version        = "http2and3"
+  comment             = "${var.project_name} static site + API"
+  default_root_object = "index.html"
+  price_class         = "PriceClass_200" # includes India edge locations
+  aliases             = local.use_domain ? [var.domain_name] : []
+
+  # Origin 1: static files in S3
+  origin {
+    origin_id                = local.s3_origin_id
+    domain_name              = aws_s3_bucket.site.bucket_regional_domain_name
+    origin_access_control_id = aws_cloudfront_origin_access_control.site.id
+  }
+
+  # Origin 2: visitor-counter API (served from the same domain, so no CORS needed)
+  origin {
+    origin_id   = local.api_origin
+    domain_name = local.api_domain
+
+    custom_origin_config {
+      http_port              = 80
+      https_port             = 443
+      origin_protocol_policy = "https-only"
+      origin_ssl_protocols   = ["TLSv1.2"]
+    }
+  }
+
+  default_cache_behavior {
+    target_origin_id           = local.s3_origin_id
+    viewer_protocol_policy     = "redirect-to-https"
+    allowed_methods            = ["GET", "HEAD"]
+    cached_methods             = ["GET", "HEAD"]
+    compress                   = true
+    cache_policy_id            = local.cache_policy_optimized
+    response_headers_policy_id = local.response_headers_security
+  }
+
+  ordered_cache_behavior {
+    path_pattern               = "/api/*"
+    target_origin_id           = local.api_origin
+    viewer_protocol_policy     = "https-only"
+    allowed_methods            = ["DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]
+    cached_methods             = ["GET", "HEAD"]
+    compress                   = true
+    cache_policy_id            = local.cache_policy_disabled
+    origin_request_policy_id   = local.origin_req_all_except_host
+    response_headers_policy_id = local.response_headers_security
+  }
+
+  # With OAC and no s3:ListBucket, a missing file returns 403. Show a real 404 page instead.
+  custom_error_response {
+    error_code            = 403
+    response_code         = 404
+    response_page_path    = "/404.html"
+    error_caching_min_ttl = 60
+  }
+
+  custom_error_response {
+    error_code            = 404
+    response_code         = 404
+    response_page_path    = "/404.html"
+    error_caching_min_ttl = 60
+  }
+
+  restrictions {
+    geo_restriction {
+      restriction_type = "none"
+    }
+  }
+
+  viewer_certificate {
+    cloudfront_default_certificate = !local.use_domain
+    acm_certificate_arn            = local.use_domain ? aws_acm_certificate_validation.site[0].certificate_arn : null
+    ssl_support_method             = local.use_domain ? "sni-only" : null
+    minimum_protocol_version       = local.use_domain ? "TLSv1.2_2021" : "TLSv1"
+  }
+}

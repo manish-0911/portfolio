@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars (which git ignores) and edit.
+
+aws_region  = "ap-south-1"
+github_repo = "manish-0911/portfolio"
+
+# Get an email if monthly spend heads past $2.
+budget_alert_email = "you@example.com"
+
+# Set to false if your account already has the GitHub OIDC provider
+# (check IAM -> Identity providers for token.actions.githubusercontent.com).
+create_github_oidc_provider = true
+
+# Optional custom domain (needs a Route 53 hosted zone):
+# domain_name       = "manishkumar.dev"
+# route53_zone_name = "manishkumar.dev"

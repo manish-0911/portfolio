@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>404 · Manish Kumar</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .nf { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px 16px; }
+    .nf .term { transform: none; max-width: 460px; margin: 0 auto 28px; text-align: left; }
+    .nf h1 { font-size: clamp(28px, 6vw, 40px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px; }
+    .nf p { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="nf">
+    <div>
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span><span class="term-title">manish@aws: ~</span></div>
+        <div class="term-body">
+          <div class="ln"><span class="p">❯</span> <span class="c">aws s3 cp s3://portfolio/this-page .</span></div>
+          <div class="ln"><span class="hl">fatal error:</span> An error occurred (404) when calling</div>
+          <div class="ln">the HeadObject operation: <span class="w">Not Found</span></div>
+        </div>
+      </div>
+      <h1>This page doesn't exist.</h1>
+      <p>The link may be broken or the page may have moved.</p>
+      <div class="cta-row center"><a class="btn primary" href="/">Back to the homepage</a></div>
+    </div>
+  </main>
+</body>
+</html>
