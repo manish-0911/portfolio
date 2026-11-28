@@ -3,7 +3,7 @@
 Static site (HTML + CSS + JS, no build step). Open `index.html` in a browser to preview.
 
 ## Before publishing
-1. Copy your resume PDF to `assets/Manish_Kumar_DevOps_CV.pdf`.
+1. Copy your resume PDF to `assets/Manish_DevOps_CV.pdf` (the filename must match the links in `index.html`).
 2. In `index.html`, replace `devops-engr` and `manish-0911` with your real profile URLs.
 
 ## Deploy on AWS Amplify
