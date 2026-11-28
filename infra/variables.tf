@@ -16,6 +16,17 @@ variable "github_repo" {
   default     = "manish-0911/portfolio"
 }
 
+variable "github_oidc_sub_prefix" {
+  description = <<-EOT
+    Subject-claim prefix GitHub puts in OIDC tokens for this repo. Repos with immutable subject claims
+    use owner and repo IDs instead of names, which a renamed or re-created repo can't impersonate.
+    Find yours with: gh api repos/OWNER/REPO/actions/oidc/customization/sub --jq .sub_claim_prefix
+    Set to "" to fall back to the classic name-based form: repo:OWNER/REPO
+  EOT
+  type        = string
+  default     = "repo:manish-0911@141442577/portfolio@1475575980"
+}
+
 variable "github_branch" {
   description = "Only workflows running on this branch can assume the deploy role."
   type        = string
