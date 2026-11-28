@@ -1,0 +1,7 @@
+# Every change needs approval from the repo owner.
+# Enforced by the "Require review from Code Owners" rule on the main branch ruleset.
+*                @manish-0911
+
+# Called out explicitly: changes here affect AWS infrastructure and CI permissions.
+/infra/          @manish-0911
+/.github/        @manish-0911
