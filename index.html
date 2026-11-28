@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manish Kumar · DevOps Engineer</title>
+  <meta name="description" content="Manish Kumar: DevOps Engineer building secure, automated AWS infrastructure. Serverless, ECS Fargate, Amplify, Terraform, observability and SOC 2 compliance." />
+  <meta property="og:title" content="Manish Kumar · DevOps Engineer" />
+  <meta property="og:description" content="Secure, automated AWS infrastructure: serverless, containers, CI/CD, observability and SOC 2 compliance." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b6bcb'/><text x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'>MK</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Apply saved theme before paint to avoid a flash.
+    document.documentElement.classList.add('js');
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="#top">Manish<span>.</span>Kumar</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#observability">Observability</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        </button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section id="top" class="hero container">
+      <p class="eyebrow"><span class="dot"></span> Open to Cloud, DevOps &amp; Platform Engineering roles</p>
+      <h1>I build <em>secure, automated</em> AWS infrastructure that teams can ship on.</h1>
+      <p class="lead">
+        DevOps Engineer with 2+ years running production serverless and container platforms on AWS,
+        with Terraform, CI/CD, full-stack observability and SOC&nbsp;2 compliance built in from day one.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn" href="assets/Manish_Kumar_DevOps_CV.pdf" target="_blank" rel="noopener">Download resume</a>
+        <a class="btn ghost" href="https://www.credly.com/badges/673b29b5-6f6d-4465-aab2-c3c4928e1ecd" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+          AWS Certified SA – Associate
+        </a>
+      </div>
+      <ul class="hero-tags" aria-label="Core stack">
+        <li>AWS</li><li>Terraform</li><li>ECS Fargate</li><li>Lambda</li><li>GitHub Actions</li><li>Grafana · OpenTelemetry</li><li>Security Hub · Inspector</li>
+      </ul>
+    </section>
+
+    <!-- ============ IMPACT ============ -->
+    <section id="impact" class="container section">
+      <h2 class="section-title">Impact at a glance</h2>
+      <div class="stats">
+        <div class="stat reveal">
+          <div class="stat-num">~70%</div>
+          <div class="stat-label">fewer security findings</div>
+          <div class="stat-sub">30,000+ → ~9,000 via automated triage &amp; ticketing</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num">SOC 2</div>
+          <div class="stat-label">Type I &amp; Type II</div>
+          <div class="stat-sub">Continuous remediation supporting both audits</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num">40%</div>
+          <div class="stat-label">faster deployments</div>
+          <div class="stat-sub">Streamlined CI/CD across production</div>
+        </div>
+        <div class="stat reveal">
+          <div class="stat-num">★</div>
+          <div class="stat-label">Outstanding Contributor</div>
+          <div class="stat-sub">Recognised at Aerin IT Services</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="container section">
+      <h2 class="section-title">Featured work</h2>
+      <p class="section-intro">
+        Architectures I have designed, built and operated in production. The diagrams show the pattern;
+        client names, account details and other sensitive specifics are left out on purpose.
+      </p>
+
+      <!-- ---------- CASE 1: SOC 2 ---------- -->
+      <article class="case reveal" id="soc2">
+        <div class="case-head">
+          <span class="case-kicker">Case study · DevSecOps</span>
+          <h3>Cutting 30,000+ security findings to ~9,000 for SOC 2</h3>
+          <ul class="chips"><li class="c-sec">Amazon Inspector</li><li class="c-sec">Security Hub</li><li>Code vulnerability scanning</li><li>Automation</li><li>SOC 2 Type I &amp; II</li></ul>
+        </div>
+
+        <div class="case-grid">
+          <div>
+            <h4>The problem</h4>
+            <p>The environment carried <strong>30,000+ open findings</strong> from infrastructure and code scanners.
+              Nobody could tell what mattered, ownership was unclear, and that volume was a blocker for passing a SOC&nbsp;2 audit.</p>
+            <h4>What I built</h4>
+            <ul class="ticks">
+              <li>An <strong>automated ticketing pipeline</strong> that takes Amazon Inspector and code-vulnerability findings, de-duplicates them, ranks by severity and routes a ticket to the owning team.</li>
+              <li>Turned a one-time clean-up into <strong>continuous remediation</strong>: new findings become tickets automatically and re-scans confirm each fix.</li>
+              <li>Produced audit-ready evidence that supported both <strong>SOC&nbsp;2 Type&nbsp;I and Type&nbsp;II</strong>.</li>
+            </ul>
+          </div>
+
+          <figure class="result-card" aria-labelledby="soc2-chart-title">
+            <figcaption id="soc2-chart-title" class="result-title">Open security findings</figcaption>
+            <div class="bars" role="img" aria-label="Open security findings fell from over 30,000 before automation to about 9,000 after, a reduction of roughly 70 percent.">
+              <div class="bar-row" title="Before: 30,000+ open findings">
+                <span class="bar-label">Before</span>
+                <span class="bar-track"><span class="bar before" style="--w:100%"></span></span>
+                <span class="bar-val">30,000+</span>
+              </div>
+              <div class="bar-row" title="After: ~9,000 open findings">
+                <span class="bar-label">After</span>
+                <span class="bar-track"><span class="bar after" style="--w:30%"></span></span>
+                <span class="bar-val">~9,000</span>
+              </div>
+            </div>
+            <p class="result-big">−70%</p>
+            <p class="result-note">and new findings now flow straight into remediation instead of piling up.</p>
+          </figure>
+        </div>
+
+        <figure class="diagram" aria-labelledby="d-soc2">
+          <figcaption id="d-soc2">Findings → triage → tickets → fix → re-scan, as one continuous loop</figcaption>
+          <div class="diagram-scroll">
+            <svg viewBox="0 0 1000 240" role="img" aria-label="Amazon Inspector and code scanning feed Security Hub; automated ticketing de-duplicates and assigns by severity to team tickets; teams fix and redeploy; continuous re-scan confirms the fix.">
+              <defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+              <g class="node sec"><rect x="20" y="40" width="170" height="52" rx="10"/><text class="n-name" x="105" y="62">Amazon Inspector</text><text class="n-sub" x="105" y="79">EC2 · ECR · Lambda scans</text></g>
+              <g class="node sec"><rect x="20" y="130" width="170" height="52" rx="10"/><text class="n-name" x="105" y="152">Code scanning</text><text class="n-sub" x="105" y="169">dependency &amp; code vulns</text></g>
+              <g class="node sec"><rect x="230" y="85" width="150" height="52" rx="10"/><text class="n-name" x="305" y="107">Security Hub</text><text class="n-sub" x="305" y="124">central findings</text></g>
+              <g class="node ops"><rect x="420" y="85" width="180" height="52" rx="10"/><text class="n-name" x="510" y="107">Automated ticketing</text><text class="n-sub" x="510" y="124">dedupe · severity · owner</text></g>
+              <g class="node net"><rect x="640" y="85" width="150" height="52" rx="10"/><text class="n-name" x="715" y="107">Team tickets</text><text class="n-sub" x="715" y="124">tracked to closure</text></g>
+              <g class="node compute"><rect x="830" y="85" width="150" height="52" rx="10"/><text class="n-name" x="905" y="107">Fix &amp; redeploy</text><text class="n-sub" x="905" y="124">patch · rebuild</text></g>
+              <path class="flow" d="M190,66 C212,66 208,111 228,111" marker-end="url(#ah1)"/>
+              <path class="flow" d="M190,156 C212,156 208,111 228,111" marker-end="url(#ah1)"/>
+              <path class="flow" d="M380,111 H418" marker-end="url(#ah1)"/>
+              <path class="flow" d="M600,111 H638" marker-end="url(#ah1)"/>
+              <path class="flow" d="M790,111 H828" marker-end="url(#ah1)"/>
+              <path class="flow dash" d="M905,137 V222 H105 V185" marker-end="url(#ah1)"/>
+              <text class="n-sub" x="505" y="214">continuous re-scan confirms every fix</text>
+            </svg>
+          </div>
+        </figure>
+      </article>
+
+      <!-- ---------- CASE 2: SERVERLESS ---------- -->
+      <article class="case reveal" id="serverless">
+        <div class="case-head">
+          <span class="case-kicker">Architecture · Serverless</span>
+          <h3>Production serverless web application, end to end</h3>
+          <ul class="chips"><li class="c-net">Route 53</li><li class="c-net">CloudFront</li><li class="c-sec">WAF</li><li class="c-sec">ACM</li><li class="c-data">S3</li><li class="c-net">API Gateway</li><li class="c-compute">Lambda</li><li class="c-data">RDS</li><li class="c-data">SQS</li><li class="c-ops">CodePipeline</li><li class="c-ops">CodeBuild</li><li class="c-ops">CloudWatch · X-Ray</li></ul>
+        </div>
+        <div class="case-grid">
+          <div>
+            <h4>What I built</h4>
+            <ul class="ticks">
+              <li><strong>Edge security first:</strong> Route 53 → CloudFront with an ACM certificate and AWS WAF in front of both the static frontend (S3) and the API.</li>
+              <li><strong>API layer:</strong> API Gateway → Lambda for business logic, RDS for relational data, and SQS to move slow work off the request path.</li>
+              <li><strong>Zero-click releases:</strong> CodePipeline + CodeBuild build, test and deploy both the frontend and the functions.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Why it matters</h4>
+            <ul class="ticks">
+              <li><strong>Distributed tracing</strong> with X-Ray and CloudWatch Application Signals follows a single request across API Gateway and Lambda, which makes debugging much faster.</li>
+              <li>Scales automatically, costs nothing when idle, and leaves no servers to patch.</li>
+              <li>Database sits in a private subnet; only the functions can reach it.</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="diagram" aria-labelledby="d-sls">
+          <figcaption id="d-sls">Serverless reference architecture</figcaption>
+          <div class="diagram-scroll">
+            <svg viewBox="0 0 1000 420" role="img" aria-label="CI/CD: source repo to CodePipeline to CodeBuild, deploying to S3 and Lambda. Request path: users to Route 53 to CloudFront with ACM and WAF, which serves S3 static frontend and routes to API Gateway, then Lambda, which uses RDS and SQS. CloudWatch collects logs, metrics and X-Ray traces.">
+              <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+              <rect class="lane" x="20" y="12" width="960" height="84" rx="12"/><text class="lane-label" x="36" y="34">CI/CD</text>
+              <g class="node ops"><rect x="120" y="30" width="140" height="52" rx="10"/><text class="n-name" x="190" y="52">Source repo</text><text class="n-sub" x="190" y="69">code commits</text></g>
+              <g class="node ops"><rect x="310" y="30" width="140" height="52" rx="10"/><text class="n-name" x="380" y="52">CodePipeline</text><text class="n-sub" x="380" y="69">orchestration</text></g>
+              <g class="node ops"><rect x="500" y="30" width="140" height="52" rx="10"/><text class="n-name" x="570" y="52">CodeBuild</text><text class="n-sub" x="570" y="69">build · test · package</text></g>
+              <path class="flow" d="M260,56 H308" marker-end="url(#ah2)"/>
+              <path class="flow" d="M450,56 H498" marker-end="url(#ah2)"/>
+              <path class="flow dash" d="M545,82 V138" marker-end="url(#ah2)"/>
+              <path class="flow dash" d="M640,56 H710 V260" marker-end="url(#ah2)"/>
+              <text class="n-sub start" x="650" y="48">deploy</text>
+
+              <g class="node"><rect x="20" y="200" width="100" height="52" rx="10"/><text class="n-name" x="70" y="222">Users</text><text class="n-sub" x="70" y="239">browser</text></g>
+              <g class="node net"><rect x="150" y="200" width="110" height="52" rx="10"/><text class="n-name" x="205" y="222">Route 53</text><text class="n-sub" x="205" y="239">DNS</text></g>
+              <g class="node net"><rect x="290" y="180" width="150" height="92" rx="10"/><text class="n-name" x="365" y="206">CloudFront</text><text class="n-sub" x="365" y="223">CDN · ACM TLS</text>
+                <rect class="chip-sec" x="305" y="235" width="120" height="24" rx="6"/><text class="n-chip" x="365" y="251">AWS WAF</text></g>
+              <g class="node data"><rect x="480" y="140" width="130" height="52" rx="10"/><text class="n-name" x="545" y="162">Amazon S3</text><text class="n-sub" x="545" y="179">static frontend</text></g>
+              <g class="node net"><rect x="480" y="262" width="130" height="52" rx="10"/><text class="n-name" x="545" y="284">API Gateway</text><text class="n-sub" x="545" y="301">REST API</text></g>
+              <g class="node compute"><rect x="650" y="262" width="120" height="52" rx="10"/><text class="n-name" x="710" y="284">Lambda</text><text class="n-sub" x="710" y="301">business logic</text></g>
+              <g class="node data"><rect x="820" y="200" width="160" height="52" rx="10"/><text class="n-name" x="900" y="222">Amazon RDS</text><text class="n-sub" x="900" y="239">private subnet</text></g>
+              <g class="node data"><rect x="820" y="290" width="160" height="52" rx="10"/><text class="n-name" x="900" y="312">Amazon SQS</text><text class="n-sub" x="900" y="329">async processing</text></g>
+              <path class="flow" d="M120,226 H148" marker-end="url(#ah2)"/>
+              <path class="flow" d="M260,226 H288" marker-end="url(#ah2)"/>
+              <path class="flow" d="M440,212 C462,212 458,166 478,166" marker-end="url(#ah2)"/>
+              <path class="flow" d="M440,240 C462,240 458,288 478,288" marker-end="url(#ah2)"/>
+              <path class="flow" d="M610,288 H648" marker-end="url(#ah2)"/>
+              <path class="flow" d="M770,280 C796,280 794,226 818,226" marker-end="url(#ah2)"/>
+              <path class="flow" d="M770,296 C796,296 794,316 818,316" marker-end="url(#ah2)"/>
+
+              <rect class="obs" x="20" y="364" width="960" height="42" rx="10"/>
+              <text class="n-name" x="500" y="390">Amazon CloudWatch · logs · metrics · X-Ray traces</text>
+              <path class="flow dash thin" d="M545,314 V362"/>
+              <path class="flow dash thin" d="M710,314 V362"/>
+              <path class="flow dash thin" d="M900,342 V362"/>
+            </svg>
+          </div>
+        </figure>
+      </article>
+
+      <!-- ---------- CASE 3: ECS ---------- -->
+      <article class="case reveal" id="ecs">
+        <div class="case-head">
+          <span class="case-kicker">Architecture · Containers</span>
+          <h3>Containerised microservices on ECS Fargate</h3>
+          <ul class="chips"><li class="c-net">Route 53</li><li class="c-sec">ACM</li><li class="c-net">ALB</li><li class="c-compute">ECS Fargate</li><li class="c-data">ECR</li><li class="c-net">VPC · private subnets</li><li class="c-ops">GitHub Actions</li><li class="c-ops">CloudWatch Logs</li></ul>
+        </div>
+        <div class="case-grid">
+          <div>
+            <h4>What I built</h4>
+            <ul class="ticks">
+              <li><strong>Application Load Balancer</strong> with ACM TLS and <strong>host- and path-based routing</strong> across multiple services.</li>
+              <li>All tasks run in <strong>private subnets</strong>. Backend services have no internet exposure and are reachable only through the frontend.</li>
+              <li><strong>GitHub Actions</strong> builds images, pushes them to ECR and rolls out new task definitions to ECS.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Why it matters</h4>
+            <ul class="ticks">
+              <li>Fault-tolerant, auto-scaling workloads across Availability Zones.</li>
+              <li>Smaller attack surface: only the load balancer is public.</li>
+              <li>Part of the CI/CD work that cut <strong>deployment time by 40%</strong>.</li>
+            </ul>
+          </div>
+        </div>
+        <figure class="diagram" aria-labelledby="d-ecs">
+          <figcaption id="d-ecs">ECS Fargate reference architecture</figcaption>
+          <div class="diagram-scroll">
+            <svg viewBox="0 0 1000 420" role="img" aria-label="CI/CD: GitHub repo to GitHub Actions to Amazon ECR, deploying to ECS services. Request path: users to Route 53 to an Application Load Balancer with ACM in a public subnet, to a frontend ECS Fargate service in private subnets, which calls internal-only backend services. CloudWatch Logs collects container logs.">
+              <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+              <rect class="lane" x="20" y="12" width="960" height="84" rx="12"/><text class="lane-label" x="36" y="34">CI/CD</text>
+              <g class="node ops"><rect x="120" y="30" width="140" height="52" rx="10"/><text class="n-name" x="190" y="52">GitHub</text><text class="n-sub" x="190" y="69">source &amp; PRs</text></g>
+              <g class="node ops"><rect x="310" y="30" width="140" height="52" rx="10"/><text class="n-name" x="380" y="52">GitHub Actions</text><text class="n-sub" x="380" y="69">build · test · push</text></g>
+              <g class="node data"><rect x="500" y="30" width="140" height="52" rx="10"/><text class="n-name" x="570" y="52">Amazon ECR</text><text class="n-sub" x="570" y="69">container images</text></g>
+              <path class="flow" d="M260,56 H308" marker-end="url(#ah3)"/>
+              <path class="flow" d="M450,56 H498" marker-end="url(#ah3)"/>
+              <path class="flow dash" d="M625,82 V198" marker-end="url(#ah3)"/>
+              <path class="flow dash" d="M640,56 H860 V198" marker-end="url(#ah3)"/>
+              <text class="n-sub start" x="660" y="48">deploy</text>
+
+              <rect class="vpc" x="280" y="112" width="700" height="232" rx="14"/><text class="lane-label" x="296" y="132">VPC</text>
+              <rect class="subnet" x="296" y="144" width="180" height="184" rx="10"/><text class="lane-label" x="308" y="164">Public subnet</text>
+              <rect class="subnet" x="496" y="144" width="468" height="184" rx="10"/><text class="lane-label" x="508" y="164">Private subnets</text>
+
+              <g class="node"><rect x="20" y="200" width="100" height="52" rx="10"/><text class="n-name" x="70" y="222">Users</text><text class="n-sub" x="70" y="239">browser</text></g>
+              <g class="node net"><rect x="150" y="200" width="110" height="52" rx="10"/><text class="n-name" x="205" y="222">Route 53</text><text class="n-sub" x="205" y="239">DNS</text></g>
+              <g class="node net"><rect x="316" y="200" width="140" height="52" rx="10"/><text class="n-name" x="386" y="222">ALB</text><text class="n-sub" x="386" y="239">ACM · host/path rules</text></g>
+              <g class="node compute"><rect x="540" y="200" width="170" height="52" rx="10"/><text class="n-name" x="625" y="222">Frontend service</text><text class="n-sub" x="625" y="239">ECS Fargate tasks</text></g>
+              <g class="node compute"><rect x="780" y="200" width="160" height="52" rx="10"/><text class="n-name" x="860" y="222">Backend services</text><text class="n-sub" x="860" y="239">no internet access</text></g>
+              <path class="flow" d="M120,226 H148" marker-end="url(#ah3)"/>
+              <path class="flow" d="M260,226 H314" marker-end="url(#ah3)"/>
+              <path class="flow" d="M456,226 H538" marker-end="url(#ah3)"/>
+              <path class="flow" d="M710,226 H778" marker-end="url(#ah3)"/>
+              <text class="n-sub" x="744" y="216">internal</text>
+              <text class="n-sub" x="744" y="296">Fargate Auto Scaling · multi-AZ</text>
+
+              <rect class="obs" x="20" y="364" width="960" height="42" rx="10"/>
+              <text class="n-name" x="500" y="390">Amazon CloudWatch Logs · container logs &amp; metrics</text>
+              <path class="flow dash thin" d="M625,252 V362"/>
+              <path class="flow dash thin" d="M860,252 V362"/>
+            </svg>
+          </div>
+        </figure>
+      </article>
+
+      <!-- ---------- CASE 4: AMPLIFY ---------- -->
+      <article class="case reveal" id="amplify">
+        <div class="case-head">
+          <span class="case-kicker">Architecture · Frontend hosting</span>
+          <h3>Git-driven frontend hosting with AWS Amplify</h3>
+          <ul class="chips"><li class="c-ops">GitHub</li><li class="c-compute">AWS Amplify</li><li class="c-net">Route 53</li><li class="c-sec">ACM</li></ul>
+        </div>
+        <p class="case-p">Connected GitHub repositories to Amplify so every push to the main branch builds and goes live automatically,
+          with a custom domain on Route 53 and HTTPS from ACM. <strong>This portfolio is hosted the same way.</strong></p>
+        <figure class="diagram" aria-labelledby="d-amp">
+          <figcaption id="d-amp">Amplify hosting flow</figcaption>
+          <div class="diagram-scroll">
+            <svg viewBox="0 0 1000 240" role="img" aria-label="Developer pushes to GitHub, which triggers Amplify CI/CD, which deploys to Amplify Hosting. Users reach Amplify Hosting through a Route 53 custom domain with ACM TLS.">
+              <defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
+              <g class="node"><rect x="20" y="30" width="110" height="52" rx="10"/><text class="n-name" x="75" y="52">Developer</text><text class="n-sub" x="75" y="69">git push</text></g>
+              <g class="node ops"><rect x="180" y="30" width="150" height="52" rx="10"/><text class="n-name" x="255" y="52">GitHub</text><text class="n-sub" x="255" y="69">source &amp; PRs</text></g>
+              <g class="node compute"><rect x="400" y="30" width="180" height="52" rx="10"/><text class="n-name" x="490" y="52">Amplify CI/CD</text><text class="n-sub" x="490" y="69">build · branch previews</text></g>
+              <g class="node"><rect x="20" y="160" width="110" height="52" rx="10"/><text class="n-name" x="75" y="182">Users</text><text class="n-sub" x="75" y="199">browser</text></g>
+              <g class="node net"><rect x="180" y="160" width="150" height="52" rx="10"/><text class="n-name" x="255" y="182">Route 53</text><text class="n-sub" x="255" y="199">custom domain</text></g>
+              <g class="node compute"><rect x="400" y="160" width="180" height="52" rx="10"/><text class="n-name" x="490" y="182">Amplify Hosting</text><text class="n-sub" x="490" y="199">managed CDN · ACM TLS</text></g>
+              <path class="flow" d="M130,56 H178" marker-end="url(#ah4)"/>
+              <path class="flow" d="M330,56 H398" marker-end="url(#ah4)"/>
+              <path class="flow dash" d="M490,82 V158" marker-end="url(#ah4)"/>
+              <text class="n-sub start" x="500" y="124">deploy</text>
+              <path class="flow" d="M130,186 H178" marker-end="url(#ah4)"/>
+              <path class="flow" d="M330,186 H398" marker-end="url(#ah4)"/>
+              <rect class="callout" x="640" y="30" width="340" height="182" rx="12"/>
+              <text class="n-name start" x="664" y="62">Why Amplify</text>
+              <text class="n-body" x="664" y="96">✓  Push to main → live in minutes</text>
+              <text class="n-body" x="664" y="124">✓  Preview URL for every pull request</text>
+              <text class="n-body" x="664" y="152">✓  HTTPS via ACM on a custom domain</text>
+              <text class="n-body" x="664" y="180">✓  No servers to patch or scale</text>
+            </svg>
+          </div>
+        </figure>
+      </article>
+    </section>
+
+    <!-- ============ OBSERVABILITY ============ -->
+    <section id="observability" class="container section">
+      <h2 class="section-title">Observability &amp; platform work</h2>
+      <p class="section-intro">If you can't see a system, you can't run it. Most of my day-to-day work goes into making systems observable and reliable.</p>
+      <div class="cards">
+        <div class="card reveal">
+          <h3>Centralised observability platform</h3>
+          <p>Built monitoring, dashboards and alerting with <strong>Grafana + OpenTelemetry</strong> covering application and infrastructure metrics end to end.</p>
+          <ul class="chips sm"><li>Grafana</li><li>OpenTelemetry</li><li>Prometheus</li><li>Loki</li><li>Tempo</li></ul>
+        </div>
+        <div class="card reveal">
+          <h3>Unified telemetry with Grafana Alloy</h3>
+          <p>Replaced scattered agents with <strong>one collector</strong> for logs, metrics and traces, which made the pipeline much simpler to run.</p>
+          <ul class="chips sm"><li>Grafana Alloy</li><li>Logs · Metrics · Traces</li></ul>
+        </div>
+        <div class="card reveal">
+          <h3>Self-hosted Grafana → Grafana Cloud</h3>
+          <p>Planned and executed the migration of dashboards, data sources, alerting and telemetry pipelines, improving scalability and reliability while cutting ops overhead.</p>
+          <ul class="chips sm"><li>Migration</li><li>Grafana Cloud</li></ul>
+        </div>
+        <div class="card reveal">
+          <h3>Serverless distributed tracing</h3>
+          <p>End-to-end request tracing with <strong>AWS X-Ray</strong> and <strong>CloudWatch Application Signals</strong> across API Gateway and Lambda.</p>
+          <ul class="chips sm"><li>X-Ray</li><li>Application Signals</li></ul>
+        </div>
+        <div class="card reveal">
+          <h3>PgBouncer for Aurora PostgreSQL</h3>
+          <p>Added connection pooling to stop connection exhaustion and reduce overhead, so the application could scale without overloading the database.</p>
+          <ul class="chips sm"><li>Aurora PostgreSQL</li><li>PgBouncer</li></ul>
+        </div>
+        <div class="card reveal">
+          <h3>Infrastructure as Code</h3>
+          <p>Environments defined and versioned with <strong>Terraform</strong> and <strong>Terragrunt</strong>, configuration managed with Ansible: repeatable, reviewable and auditable.</p>
+          <ul class="chips sm"><li>Terraform</li><li>Terragrunt</li><li>Ansible</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="container section">
+      <h2 class="section-title">Experience</h2>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-meta">Oct 2024 – Present</div>
+          <div class="tl-body">
+            <h3>Associate DevOps Engineer <span class="at">· Aerin IT Services Pvt. Ltd.</span></h3>
+            <p class="award">★ Awarded "Outstanding Contributor"</p>
+            <ul class="ticks">
+              <li>Automated ticketing for Inspector &amp; code-vulnerability findings: <strong>30K+ → ~9K</strong>, supporting SOC&nbsp;2 Type I &amp; II.</li>
+              <li>Ran ECS Fargate microservices behind ALBs with host/path routing and private backends.</li>
+              <li>Streamlined CI/CD, cutting <strong>deployment time by 40%</strong>.</li>
+              <li>Built a Grafana + OpenTelemetry observability platform and led the migration to Grafana Cloud.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-meta">2020 – 2024</div>
+          <div class="tl-body">
+            <h3>B.Tech, Computer Science Engineering <span class="at">· DAV University, Jalandhar</span></h3>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title sub">Skills</h2>
+      <div class="skills">
+        <div class="skill-group"><h3>Cloud &amp; AWS</h3><ul class="chips"><li>EC2</li><li>ECS</li><li>Lambda</li><li>API Gateway</li><li>S3</li><li>CloudFront</li><li>Route 53</li><li>VPC</li><li>IAM</li><li>RDS · Aurora</li><li>SQS</li><li>SNS</li><li>SES</li><li>Amplify</li></ul></div>
+        <div class="skill-group"><h3>Infrastructure as Code</h3><ul class="chips"><li>Terraform</li><li>Terragrunt</li><li>Ansible</li></ul></div>
+        <div class="skill-group"><h3>CI/CD &amp; DevSecOps</h3><ul class="chips"><li>GitHub Actions</li><li>Jenkins</li><li>CodePipeline</li><li>CodeBuild</li><li>Secrets Management</li><li>Inspector</li><li>Security Hub</li><li>WAF</li></ul></div>
+        <div class="skill-group"><h3>Containers &amp; Serverless</h3><ul class="chips"><li>ECS Fargate</li><li>Kubernetes</li><li>Docker</li><li>Event-driven architecture</li></ul></div>
+        <div class="skill-group"><h3>Observability</h3><ul class="chips"><li>Grafana</li><li>OpenTelemetry</li><li>Prometheus</li><li>Loki</li><li>Tempo</li><li>CloudWatch</li><li>X-Ray</li></ul></div>
+      </div>
+
+      <div class="cert reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="cert-ico"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+        <div>
+          <h3>AWS Certified Solutions Architect – Associate (SAA-C03)</h3>
+          <p>Amazon Web Services · <a href="https://www.credly.com/badges/673b29b5-6f6d-4465-aab2-c3c4928e1ecd" target="_blank" rel="noopener">Verify on Credly ↗</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="container section contact">
+      <h2>Let's talk.</h2>
+      <p>I'm looking for Cloud, DevOps and Platform Engineering roles. If your team needs someone who ships secure, observable infrastructure, I'd love to hear from you.</p>
+      <div class="cta-row center">
+        <a class="btn primary" href="mailto:manishpaul903041@gmail.com">Email me</a>
+        <!-- TODO: replace with your real LinkedIn and GitHub URLs -->
+        <a class="btn" href="https://www.linkedin.com/in/devops-engr" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/manish-0911" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="assets/Manish_Kumar_DevOps_CV.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>© <span id="year">2026</span> Manish Kumar · Hosted on AWS Amplify with Route 53 &amp; ACM · No servers were harmed.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
