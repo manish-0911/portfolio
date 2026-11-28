@@ -374,6 +374,69 @@ p { margin: 0 0 1em; }
 .case-links { margin-top: 16px; }
 .case code { font-family: var(--mono); font-size: .88em; background: var(--surface-2); border: 1px solid var(--border); padding: 1px 6px; border-radius: 6px; color: var(--text); }
 
+/* ============ Project cards: 3D, depth, parallax ============ */
+.case { position: relative; transform-style: preserve-3d; }
+.case > * { position: relative; z-index: 1; }
+
+/* Big outlined number floating behind each project (moves with scroll parallax) */
+.case::before {
+  content: attr(data-num);
+  position: absolute; top: 4px; right: 28px; z-index: 0; pointer-events: none;
+  font: 800 clamp(84px, 13vw, 160px)/1 var(--font); letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent) 30%, transparent);
+  transform: translate3d(0, var(--ny, 0px), 0);
+}
+@media (max-width: 720px) { .case::before { right: 16px; opacity: .6; } }
+
+/* Spotlight that follows the cursor */
+.case::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--accent) 11%, transparent), transparent 60%);
+  opacity: 0; transition: opacity .35s ease;
+}
+.case.tilting::after { opacity: 1; }
+
+/* Scroll-in: card rises and flips up from a tilted-back position */
+.js .case.reveal {
+  opacity: 0;
+  transform-origin: 50% 50%;
+  transform: perspective(1100px) rotateX(24deg) translate3d(0, 140px, -80px) scale(.9);
+  transition: opacity 1s ease, transform 1.3s cubic-bezier(.16, .8, .2, 1), box-shadow .35s ease, border-color .35s ease;
+}
+/* --sx: scroll tilt (set by JS). --rx/--ry: mouse tilt. */
+.js .case.reveal.in {
+  opacity: 1;
+  transform: perspective(1100px) rotateX(calc(var(--rx, 0deg) + var(--sx, 0deg))) rotateY(var(--ry, 0deg));
+}
+/* After the entrance finishes, follow scroll tilt closely instead of with a 1.3s lag */
+.js .case.reveal.in.settled {
+  transition: transform .35s cubic-bezier(.2, .75, .2, 1), box-shadow .35s ease, border-color .35s ease;
+}
+.js .case.reveal.in.tilting {
+  transition: transform .14s ease-out, box-shadow .35s ease, border-color .35s ease;
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+  box-shadow: 0 34px 70px -28px rgba(15, 23, 42, .32), 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* Depth layers: lift off the card only while it's being tilted (crisp text at rest) */
+.case-head, .case-grid, .case-p { transition: transform .45s cubic-bezier(.2, .75, .2, 1); }
+.case .diagram { transform: translate3d(0, var(--py, 0px), 0); transition: transform .45s cubic-bezier(.2, .75, .2, 1); }
+.case.tilting .case-head { transform: translateZ(60px); }
+.case.tilting .case-grid, .case.tilting .case-p { transform: translateZ(30px); }
+.case.tilting .diagram { transform: translate3d(0, var(--py, 0px), 44px); }
+
+/* Diagrams assemble themselves when scrolled into view */
+.js .diagram .d-item { opacity: 0; transition: opacity .5s ease, transform .5s cubic-bezier(.2, .75, .2, 1); }
+.js .diagram g.node.d-item { transform: translateY(10px) scale(.94); transform-box: fill-box; transform-origin: center; }
+.js .diagram.play .d-item { opacity: 1; transform: none; }
+.diagram .flow.draw { transition: stroke-dashoffset .8s ease, opacity .3s ease; }
+
+/* Packets travelling along the arrows */
+.packet { fill: var(--accent); filter: drop-shadow(0 0 3px var(--accent)); }
+.packet.ops { fill: var(--c-ops); filter: drop-shadow(0 0 3px var(--c-ops)); }
+
 /* Reveal on scroll */
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
 .js .reveal.in { opacity: 1; transform: none; }
@@ -383,4 +446,8 @@ p { margin: 0 0 1em; }
   .bar { transition: none; }
   .dot::after, .cursor { animation: none; }
   .term { transform: none; }
+  .js .case.reveal, .js .case.reveal.in { opacity: 1; transform: none; transition: none; }
+  .case::before, .case .diagram { transform: none; }
+  .js .diagram .d-item { opacity: 1; transform: none; transition: none; }
+  .packet { display: none; }
 }
