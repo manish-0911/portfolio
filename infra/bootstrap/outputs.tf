@@ -3,6 +3,11 @@ output "state_bucket" {
   value       = aws_s3_bucket.state.bucket
 }
 
+output "permissions_boundary_arn" {
+  description = "Boundary the main stack attaches to every role it creates."
+  value       = aws_iam_policy.boundary.arn
+}
+
 output "tf_plan_role_arn" {
   description = "Set as GitHub repo variable TF_PLAN_ROLE_ARN."
   value       = aws_iam_role.tf_plan.arn

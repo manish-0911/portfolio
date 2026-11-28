@@ -21,7 +21,9 @@ Pull request → fmt + validate → plan (read-only role) → plan posted as a P
 Merge to main → fmt + validate → plan → ⏸ approval in "production" environment → apply (scoped role)
 ```
 
-- **Two roles, least privilege:** `portfolio-tf-plan` is read-only; `portfolio-tf-apply` can only touch `portfolio-*` resources and is trusted only from the approval-gated `production` environment.
+- **Two roles, least privilege:** `portfolio-tf-plan` is read-only and scoped to this project's resources. `portfolio-tf-apply` is trusted only from the approval-gated `production` environment and limited to `portfolio-*` S3/Lambda/DynamoDB/Logs/Budgets/IAM, HTTP APIs in one region, and CloudFront distributions + OAC. It has no Route 53 or ACM write access unless a hosted zone is configured.
+- **Permissions boundary:** every role the stack creates must carry `portfolio-boundary`, and the apply role can't create or edit a role without it, remove it, or edit the boundary policy. Even a malicious inline policy can't exceed the boundary, which closes the IAM privilege-escalation path.
+- **Validated:** all CI and boundary policies pass IAM Access Analyzer `validate-policy` with no findings.
 - **The pipeline can't change its own permissions:** both roles live in `infra/bootstrap/`, which only a human applies, and the apply role explicitly denies IAM actions on them.
 - **State safety:** S3 backend with native locking; the apply role can't delete or reconfigure the state bucket.
 

@@ -45,6 +45,7 @@ resource "aws_iam_role" "github_deploy" {
   name                 = "${var.project_name}-github-deploy"
   assume_role_policy   = data.aws_iam_policy_document.github_assume.json
   max_session_duration = 3600
+  permissions_boundary = local.permissions_boundary_arn
 }
 
 # The deploy role can only sync files to this bucket and invalidate this distribution.
@@ -54,7 +55,7 @@ data "aws_iam_policy_document" "github_deploy" {
     resources = [aws_s3_bucket.site.arn]
   }
   statement {
-    actions   = ["s3:PutObject", "s3:DeleteObject", "s3:GetObject"]
+    actions   = ["s3:PutObject", "s3:DeleteObject"] # sync compares via ListBucket; no GetObject needed
     resources = ["${aws_s3_bucket.site.arn}/*"]
   }
   statement {

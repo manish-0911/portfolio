@@ -36,8 +36,9 @@ data "aws_iam_policy_document" "lambda_assume" {
 }
 
 resource "aws_iam_role" "visits" {
-  name               = "${var.project_name}-visits-lambda"
-  assume_role_policy = data.aws_iam_policy_document.lambda_assume.json
+  name                 = "${var.project_name}-visits-lambda"
+  assume_role_policy   = data.aws_iam_policy_document.lambda_assume.json
+  permissions_boundary = local.permissions_boundary_arn
 }
 
 # Least privilege: only the two DynamoDB actions the function uses, on this one table.

@@ -2,12 +2,28 @@ name: Terraform
 
 # PR       → validate → plan (read-only role) → plan posted as a PR comment
 # main     → validate → plan → apply, paused until approved in the "production" environment
+#
+# Runs only when something that changes deployed infrastructure changes:
+#   - main stack Terraform files (infra/*.tf) and the provider lock file
+#   - Lambda source code (infra/lambda/**)
+#   - this workflow itself
+# Not triggered by: site/ changes (deploy.yml handles those), docs, *.example files,
+# or infra/bootstrap/ (applied by hand, never by this pipeline).
+# Use "Run workflow" (workflow_dispatch) to run it manually, e.g. to check for drift.
 on:
   pull_request:
-    paths: ["infra/**", ".github/workflows/terraform.yml"]
+    paths: # keep in sync with the push list below
+      - "infra/*.tf"
+      - "infra/.terraform.lock.hcl"
+      - "infra/lambda/**"
+      - ".github/workflows/terraform.yml"
   push:
     branches: [main]
-    paths: ["infra/**", ".github/workflows/terraform.yml"]
+    paths:
+      - "infra/*.tf"
+      - "infra/.terraform.lock.hcl"
+      - "infra/lambda/**"
+      - ".github/workflows/terraform.yml"
   workflow_dispatch:
 
 permissions:
