@@ -22,6 +22,15 @@ variable "apply_environment" {
   default     = "production"
 }
 
+variable "route53_zone_id" {
+  description = <<-EOT
+    Hosted zone ID of the site's custom domain. Leave empty while there's no custom domain:
+    the apply role then gets no Route 53 or ACM write access at all.
+  EOT
+  type        = string
+  default     = ""
+}
+
 variable "aws_region" {
   description = "Region for the state bucket. Keep it the same as the main stack."
   type        = string
