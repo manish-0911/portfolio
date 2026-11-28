@@ -11,7 +11,19 @@ GitHub push → GitHub Actions (OIDC) → S3 (private) ← CloudFront (OAC, HTTP
 |---|---|
 | `site/` | The static site (HTML, CSS, JS, no build step) |
 | `infra/` | Terraform: S3, CloudFront + OAC, API Gateway, Lambda, DynamoDB, GitHub OIDC role, AWS Budgets, optional ACM + Route 53 |
-| `.github/workflows/` | `deploy.yml` syncs `site/` to S3 and invalidates CloudFront; `terraform-ci.yml` runs `fmt` and `validate` |
+| `infra/bootstrap/` | One-time stack, applied by hand: remote state bucket and the CI plan/apply roles |
+| `.github/workflows/` | `deploy.yml` syncs `site/` to S3 and invalidates CloudFront; `terraform.yml` plans on PRs and applies on `main` after manual approval |
+
+## Terraform pipeline
+
+```
+Pull request → fmt + validate → plan (read-only role) → plan posted as a PR comment
+Merge to main → fmt + validate → plan → ⏸ approval in "production" environment → apply (scoped role)
+```
+
+- **Two roles, least privilege:** `portfolio-tf-plan` is read-only; `portfolio-tf-apply` can only touch `portfolio-*` resources and is trusted only from the approval-gated `production` environment.
+- **The pipeline can't change its own permissions:** both roles live in `infra/bootstrap/`, which only a human applies, and the apply role explicitly denies IAM actions on them.
+- **State safety:** S3 backend with native locking; the apply role can't delete or reconfigure the state bucket.
 
 **Security:** private bucket reachable only through CloudFront Origin Access Control, TLS enforced, AWS managed security headers, least-privilege IAM, no long-lived AWS keys in GitHub (OIDC, scoped to `main`), throttled API.
 

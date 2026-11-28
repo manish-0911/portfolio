@@ -3,6 +3,16 @@ output "state_bucket" {
   value       = aws_s3_bucket.state.bucket
 }
 
+output "tf_plan_role_arn" {
+  description = "Set as GitHub repo variable TF_PLAN_ROLE_ARN."
+  value       = aws_iam_role.tf_plan.arn
+}
+
+output "tf_apply_role_arn" {
+  description = "Set as GitHub repo variable TF_APPLY_ROLE_ARN."
+  value       = aws_iam_role.tf_apply.arn
+}
+
 # Write this to ../backend.hcl (git-ignored) so the account ID stays out of the public repo:
 #   terraform output -raw backend_config > ../backend.hcl
 output "backend_config" {
