@@ -74,7 +74,7 @@ resource "aws_lambda_function" "visits" {
   handler          = "visits.handler"
   filename         = data.archive_file.visits.output_path
   source_code_hash = data.archive_file.visits.output_base64sha256
-  timeout          = 5
+  timeout          = 15
   memory_size      = 128
   architectures    = ["arm64"]
 
