@@ -40,15 +40,39 @@ variable "create_github_oidc_provider" {
 }
 
 variable "domain_name" {
-  description = "Optional custom domain, e.g. manishkumar.dev. Leave empty to use the CloudFront URL."
+  description = "Hostname the site is served on. Leave empty to use only the CloudFront URL."
+  type        = string
+  default     = "portfolio.manish.devops.living"
+}
+
+variable "certificate_domain" {
+  description = "Primary name on the ACM certificate. Empty means domain_name."
+  type        = string
+  default     = "devops.living"
+}
+
+variable "certificate_sans" {
+  description = <<-EOT
+    Extra names on the certificate. A wildcard matches exactly one label, so *.devops.living
+    covers portfolio.devops.living but NOT portfolio.manish.devops.living; that needs *.manish.devops.living.
+  EOT
+  type        = list(string)
+  default     = ["*.devops.living", "*.manish.devops.living"]
+}
+
+variable "route53_zone_name" {
+  description = "Route 53 hosted zone for domain_name. Leave empty when DNS is hosted elsewhere (see domain.tf)."
   type        = string
   default     = ""
 }
 
-variable "route53_zone_name" {
-  description = "Route 53 hosted zone that holds domain_name, e.g. manishkumar.dev. Required when domain_name is set."
-  type        = string
-  default     = ""
+variable "certificate_validated" {
+  description = <<-EOT
+    External DNS only. Keep false until the validation CNAMEs are in place and ACM shows the
+    certificate as Issued, then set true to attach it (and the alias) to CloudFront.
+  EOT
+  type        = bool
+  default     = true
 }
 
 variable "budget_alert_email" {

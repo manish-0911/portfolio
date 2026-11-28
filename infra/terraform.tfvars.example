@@ -10,6 +10,6 @@ budget_alert_email = "you@example.com"
 # (check IAM -> Identity providers for token.actions.githubusercontent.com).
 create_github_oidc_provider = true
 
-# Optional custom domain (needs a Route 53 hosted zone):
-# domain_name       = "manishkumar.dev"
-# route53_zone_name = "manishkumar.dev"
+# Custom domain: the defaults in variables.tf are committed (CI doesn't read this file),
+# so change them there rather than here. With DNS outside Route 53, see domain.tf for the
+# two-phase flow (certificate_validated = false, add CNAMEs, then true).
