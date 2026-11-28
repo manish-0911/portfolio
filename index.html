@@ -24,7 +24,10 @@
 
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
-      <a class="brand" href="#top">Manish<span>.</span>Kumar</a>
+      <a class="brand" href="#top" aria-label="Manish Kumar, home">
+        <span class="brand-mark" aria-hidden="true">MK</span>
+        <span class="brand-text">Manish<b>.</b>Kumar</span>
+      </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -38,13 +41,19 @@
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
         </button></li>
+        <li class="nav-cta"><a class="btn sm primary" href="/assets/Manish_DevOps_CV.pdf" target="_blank" rel="noopener">
+          Resume
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+        </a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
     <!-- ============ HERO ============ -->
+    <div class="hero-wrap">
     <section id="top" class="hero container">
+      <div class="hero-copy">
       <p class="eyebrow"><span class="dot"></span> Open to Cloud, DevOps &amp; Platform Engineering roles</p>
       <h1>I build <em>secure, automated</em> AWS infrastructure that teams can ship on.</h1>
       <p class="lead">
@@ -62,7 +71,29 @@
       <ul class="hero-tags" aria-label="Core stack">
         <li>AWS</li><li>Terraform</li><li>ECS Fargate</li><li>Lambda</li><li>GitHub Actions</li><li>Grafana · OpenTelemetry</li><li>Security Hub · Inspector</li>
       </ul>
+      </div>
+
+      <div class="term" role="img" aria-label="Terminal: DevOps Engineer, AWS Certified Solutions Architect Associate. Terraform apply creates an ECS Fargate service, a Lambda function with X-Ray tracing and a WAF web ACL. Security findings reduced from 30,000 plus to about 9,000, down 70 percent.">
+        <div class="term-bar" aria-hidden="true">
+          <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
+          <span class="term-title">manish@aws: ~/infra</span>
+        </div>
+        <div class="term-body" aria-hidden="true">
+          <div class="ln" data-cmd><span class="p">❯</span> <span class="c">whoami</span></div>
+          <div class="ln"><span class="w">DevOps Engineer</span> <span class="m">·</span> <span class="hl">AWS Certified SA–Associate</span></div>
+          <div class="ln sp" data-cmd><span class="p">❯</span> <span class="c">terraform apply</span></div>
+          <div class="ln"><span class="ok">+</span> aws_ecs_service.frontend   <span class="m"># Fargate</span></div>
+          <div class="ln"><span class="ok">+</span> aws_lambda_function.api    <span class="m"># X-Ray on</span></div>
+          <div class="ln"><span class="ok">+</span> aws_wafv2_web_acl.edge     <span class="m"># CloudFront</span></div>
+          <div class="ln"><span class="ok">Apply complete!</span> Resources: 3 added.</div>
+          <div class="ln sp" data-cmd><span class="p">❯</span> <span class="c">securityhub findings --diff</span></div>
+          <div class="ln">before <span class="w">30,000+</span>  →  after <span class="w">~9,000</span>  <span class="ok">▼ 70%</span></div>
+          <div class="ln"><span class="ok">✓</span> SOC 2 Type I &amp; II <span class="m">· continuous remediation</span></div>
+          <div class="ln sp last"><span class="p">❯</span> <span class="cursor"></span></div>
+        </div>
+      </div>
     </section>
+    </div>
 
     <!-- ============ IMPACT ============ -->
     <section id="impact" class="container section">
