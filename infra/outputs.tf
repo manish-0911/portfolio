@@ -1,6 +1,6 @@
 output "site_url" {
   description = "Public URL of the site."
-  value       = local.use_domain ? "https://${var.domain_name}" : "https://${aws_cloudfront_distribution.site.domain_name}"
+  value       = local.attach_cert ? "https://${var.domain_name}" : "https://${aws_cloudfront_distribution.site.domain_name}"
 }
 
 output "s3_bucket" {
@@ -21,4 +21,25 @@ output "github_deploy_role_arn" {
 output "aws_region" {
   description = "Set as GitHub repo variable AWS_REGION."
   value       = var.aws_region
+}
+
+output "cloudfront_domain" {
+  description = "CNAME target for domain_name at your DNS provider (external DNS only)."
+  value       = aws_cloudfront_distribution.site.domain_name
+}
+
+output "acm_certificate_status" {
+  description = "PENDING_VALIDATION until the validation CNAMEs resolve, then ISSUED."
+  value       = local.use_domain ? aws_acm_certificate.site[0].status : null
+}
+
+output "acm_validation_records" {
+  description = "CNAMEs to add at your DNS provider to validate the certificate (external DNS only)."
+  value = local.use_domain && !local.use_route53 ? distinct([
+    for dvo in aws_acm_certificate.site[0].domain_validation_options : {
+      name  = dvo.resource_record_name
+      type  = dvo.resource_record_type
+      value = dvo.resource_record_value
+    }
+  ]) : []
 }

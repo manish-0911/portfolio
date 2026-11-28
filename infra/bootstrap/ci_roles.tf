@@ -16,6 +16,7 @@ locals {
   account_id = data.aws_caller_identity.current.account_id
   p          = var.project_name
   use_domain = var.route53_zone_id != ""
+  use_acm    = local.use_domain || var.manage_certificate
 
   arn = {
     buckets       = ["arn:aws:s3:::${local.p}-*"] # the trailing * also matches objects (bucket/key)
@@ -251,13 +252,27 @@ data "aws_iam_policy_document" "apply" {
   dynamic "statement" {
     for_each = local.use_domain ? [1] : []
     content {
-      sid       = "DomainLookupsAndCertificates"
-      actions   = ["route53:GetChange", "route53:ListHostedZones*", "acm:RequestCertificate", "acm:ListCertificates"]
+      sid       = "DomainLookups"
+      actions   = ["route53:GetChange", "route53:ListHostedZones*"]
       resources = ["*"]
     }
   }
+  # --- ACM certificate: also needed when DNS is hosted outside Route 53 ---
   dynamic "statement" {
-    for_each = local.use_domain ? [1] : []
+    for_each = local.use_acm ? [1] : []
+    content {
+      sid       = "RequestCertificates" # can't be scoped: the ARN doesn't exist until the request
+      actions   = ["acm:RequestCertificate", "acm:ListCertificates"]
+      resources = ["*"]
+      condition {
+        test     = "StringEquals"
+        variable = "aws:RequestedRegion"
+        values   = ["us-east-1"] # the only region CloudFront takes certificates from
+      }
+    }
+  }
+  dynamic "statement" {
+    for_each = local.use_acm ? [1] : []
     content {
       sid       = "OwnCertificates"
       actions   = ["acm:DescribeCertificate", "acm:DeleteCertificate", "acm:AddTagsToCertificate", "acm:RemoveTagsFromCertificate", "acm:ListTagsForCertificate"]

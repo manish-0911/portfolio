@@ -28,7 +28,7 @@ resource "aws_cloudfront_distribution" "site" {
   comment             = "${var.project_name} static site + API"
   default_root_object = "index.html"
   price_class         = "PriceClass_200" # includes India edge locations
-  aliases             = local.use_domain ? [var.domain_name] : []
+  aliases             = local.attach_cert ? [var.domain_name] : []
 
   # Origin 1: static files in S3
   origin {
@@ -94,9 +94,9 @@ resource "aws_cloudfront_distribution" "site" {
   }
 
   viewer_certificate {
-    cloudfront_default_certificate = !local.use_domain
-    acm_certificate_arn            = local.use_domain ? aws_acm_certificate_validation.site[0].certificate_arn : null
-    ssl_support_method             = local.use_domain ? "sni-only" : null
-    minimum_protocol_version       = local.use_domain ? "TLSv1.2_2021" : "TLSv1"
+    cloudfront_default_certificate = !local.attach_cert
+    acm_certificate_arn            = local.attach_cert ? aws_acm_certificate_validation.site[0].certificate_arn : null
+    ssl_support_method             = local.attach_cert ? "sni-only" : null
+    minimum_protocol_version       = local.attach_cert ? "TLSv1.2_2021" : "TLSv1"
   }
 }

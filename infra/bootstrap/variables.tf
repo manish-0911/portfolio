@@ -31,6 +31,12 @@ variable "route53_zone_id" {
   default     = ""
 }
 
+variable "manage_certificate" {
+  description = "Let the apply role request and manage ACM certificates in us-east-1 without a Route 53 zone (DNS hosted elsewhere)."
+  type        = bool
+  default     = true
+}
+
 variable "aws_region" {
   description = "Region for the state bucket. Keep it the same as the main stack."
   type        = string
