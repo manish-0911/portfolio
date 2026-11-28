@@ -109,19 +109,150 @@
       .catch(function () {});
   }
 
+  // ---------- Project cards: 3D tilt, parallax, self-building diagrams ----------
+  var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
+
+  if (!reduceMotion && cases.length) {
+    // 1. Mouse tilt + spotlight (mouse only; touch devices keep the card flat)
+    var MAX_TILT = 7; // degrees of mouse tilt
+    cases.forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width;  // 0..1
+        var y = (e.clientY - r.top) / r.height;  // 0..1
+        card.classList.add('tilting');
+        card.style.setProperty('--ry', ((x - 0.5) * 2 * MAX_TILT).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - y) * 2 * MAX_TILT).toFixed(2) + 'deg');
+        card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', function () {
+        card.classList.remove('tilting');
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+
+    // 2. Scroll effects: cards tilt as they pass through the viewport, and the
+    //    diagram and background number drift at different speeds (parallax).
+    var SCROLL_TILT = window.matchMedia('(pointer: fine)').matches ? 9 : 5; // degrees, gentler on phones
+    var ticking = false;
+    function parallax() {
+      ticking = false;
+      var vh = window.innerHeight;
+      cases.forEach(function (card) {
+        var r = card.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        // p: -1 = card centre at top of screen, 0 = centred, 1 = at the bottom
+        var p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2)));
+        card.style.setProperty('--sx', (p * SCROLL_TILT).toFixed(2) + 'deg'); // tilted back below, forward above
+        card.style.setProperty('--py', (p * -60).toFixed(1) + 'px');
+        card.style.setProperty('--ny', (p * 200).toFixed(1) + 'px');
+      });
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
+    }, { passive: true });
+    window.addEventListener('resize', parallax);
+    parallax();
+
+    // 3. Diagrams build themselves, then packets flow along the arrows
+    var SVG_NS = 'http://www.w3.org/2000/svg';
+    var diagrams = Array.prototype.slice.call(document.querySelectorAll('.case .diagram'));
+
+    diagrams.forEach(function (fig) {
+      var svg = fig.querySelector('svg');
+      if (!svg) return;
+      var items = Array.prototype.filter.call(svg.children, function (el) { return el.tagName.toLowerCase() !== 'defs'; });
+      items.forEach(function (el, i) {
+        el.classList.add('d-item');
+        el.style.transitionDelay = Math.min(i * 35, 1200) + 'ms';
+        // Solid arrows "draw" themselves instead of fading in
+        if (el.matches('path.flow:not(.dash)')) {
+          var len = el.getTotalLength();
+          el.classList.add('draw');
+          el.style.strokeDasharray = len;
+          el.style.strokeDashoffset = len;
+        }
+      });
+    });
+
+    function addPackets(svg) {
+      if (svg.dataset.packets) return;
+      svg.dataset.packets = '1';
+      var paths = svg.querySelectorAll('path.flow:not(.thin)');
+      Array.prototype.forEach.call(paths, function (path) {
+        var len = path.getTotalLength();
+        if (len < 30) return;
+        var dashed = path.classList.contains('dash');
+        var dur = Math.max(1.4, len / 110);
+        var dot = document.createElementNS(SVG_NS, 'circle');
+        dot.setAttribute('r', dashed ? '2.6' : '3.2');
+        dot.setAttribute('class', 'packet' + (dashed ? ' ops' : ''));
+        var move = document.createElementNS(SVG_NS, 'animateMotion');
+        move.setAttribute('dur', dur.toFixed(2) + 's');
+        move.setAttribute('repeatCount', 'indefinite');
+        move.setAttribute('begin', (Math.random() * dur).toFixed(2) + 's');
+        move.setAttribute('path', path.getAttribute('d'));
+        dot.appendChild(move);
+        svg.appendChild(dot);
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var diagramIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var fig = entry.target;
+          var svg = fig.querySelector('svg');
+          if (!svg) return;
+          if (entry.isIntersecting) {
+            if (!fig.classList.contains('play')) {
+              fig.classList.add('play');
+              Array.prototype.forEach.call(svg.querySelectorAll('path.draw'), function (p) {
+                p.style.strokeDashoffset = '0';
+              });
+              setTimeout(function () { addPackets(svg); }, 1300);
+            }
+            if (svg.unpauseAnimations) svg.unpauseAnimations();
+          } else if (svg.pauseAnimations) {
+            svg.pauseAnimations(); // no animation work for diagrams off screen
+          }
+        });
+      }, { threshold: 0.25 });
+      diagrams.forEach(function (fig) { diagramIO.observe(fig); });
+    } else {
+      diagrams.forEach(function (fig) { fig.classList.add('play'); });
+    }
+  }
+
   // Reveal on scroll
   var items = document.querySelectorAll('.reveal');
   if (!('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('in'); });
     return;
   }
-  var io = new IntersectionObserver(function (entries) {
+  function reveal(entries, observer) {
     entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      el.classList.add('in');
+      observer.unobserve(el);
+      if (el.classList.contains('case')) {
+        // Once the entrance animation ends, switch to the faster scroll-tilt transition.
+        var done = function (e) {
+          if (e.target !== el || e.propertyName !== 'transform') return;
+          el.classList.add('settled');
+          el.removeEventListener('transitionend', done);
+        };
+        el.addEventListener('transitionend', done);
+        setTimeout(function () { el.classList.add('settled'); }, 1600); // fallback
       }
     });
-  }, { threshold: 0.12 });
-  items.forEach(function (el) { io.observe(el); });
+  }
+  var io = new IntersectionObserver(reveal, { threshold: 0.12 });
+  // Project cards start their 3D entrance only once they're well inside the screen,
+  // so the motion is actually seen rather than happening at the bottom edge.
+  var caseIO = new IntersectionObserver(reveal, { threshold: 0, rootMargin: '0px 0px -22% 0px' });
+  items.forEach(function (el) { (el.classList.contains('case') ? caseIO : io).observe(el); });
 })();
