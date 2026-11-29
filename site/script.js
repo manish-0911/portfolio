@@ -36,6 +36,60 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // ---------- Avatar: copy the nav avatar into the hero, eyes + head follow the pointer ----------
+  var navAvatar = document.querySelector('.brand-mark .av');
+  var heroSlot = document.querySelector('.hero-figure .fig-head');
+  if (navAvatar && heroSlot) {
+    var bigAvatar = navAvatar.cloneNode(true);
+    bigAvatar.setAttribute('viewBox', '22 12 56 62'); // head + neck; the hero figure draws the body
+    heroSlot.appendChild(bigAvatar);
+  }
+
+  var avatars = Array.prototype.slice.call(document.querySelectorAll('svg.av')).map(function (svg) {
+    return {
+      svg: svg, head: svg.querySelector('.av-head'), face: svg.querySelector('.av-face'),
+      pupils: svg.querySelector('.av-pupils'), x: 0, y: 0, tx: 0, ty: 0, happy: false
+    };
+  });
+
+  if (!reduceMotion && avatars.length) {
+    var ptrX = null, ptrY = null, avRaf = 0;
+
+    // Target look direction: unit vector toward the pointer, eased in over the first ~260px
+    var aimAvatars = function () {
+      avatars.forEach(function (a) {
+        if (ptrX === null) { a.tx = a.ty = 0; return; }
+        var r = a.svg.getBoundingClientRect();
+        var dx = ptrX - (r.left + r.width / 2), dy = ptrY - (r.top + r.height * 0.45);
+        var d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var k = Math.min(d / 260, 1);
+        a.tx = dx / d * k; a.ty = dy / d * k;
+        var happy = d < r.width * 0.75; // grin when the pointer is right on it
+        if (happy !== a.happy) { a.happy = happy; a.svg.classList.toggle('av-happy', happy); }
+      });
+    };
+
+    var t = function (x, y) { return 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ')'; };
+    var avFrame = function () {
+      avRaf = 0;
+      var moving = false;
+      avatars.forEach(function (a) {
+        a.x += (a.tx - a.x) * 0.2; a.y += (a.ty - a.y) * 0.2;
+        if (Math.abs(a.tx - a.x) + Math.abs(a.ty - a.y) > 0.002) moving = true;
+        a.pupils.setAttribute('transform', t(a.x * 2.1, a.y * 2));
+        a.face.setAttribute('transform', t(a.x * 2.4, a.y * 2));
+        a.head.setAttribute('transform', t(a.x * 1.5, a.y * 1.2) + ' rotate(' + (a.x * 5).toFixed(2) + ' 50 62)');
+      });
+      if (moving) avRaf = requestAnimationFrame(avFrame);
+    };
+    var lookAgain = function () { aimAvatars(); if (!avRaf) avRaf = requestAnimationFrame(avFrame); };
+
+    window.addEventListener('pointermove', function (e) { ptrX = e.clientX; ptrY = e.clientY; lookAgain(); }, { passive: true });
+    window.addEventListener('scroll', function () { if (ptrX !== null) lookAgain(); }, { passive: true });
+    // Pointer left the window: look back at the visitor
+    document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) { ptrX = ptrY = null; lookAgain(); } });
+  }
+
   // Header shadow once scrolled
   var header = document.querySelector('.site-header');
   function onScroll() { if (header) header.classList.toggle('scrolled', window.scrollY > 8); }
@@ -66,7 +120,10 @@
         else setTimeout(next, 380);
       })();
     }
-    setTimeout(next, 500);
+    // Start typing once the intro loader is gone, so it isn't played out behind it
+    var startTyping = function () { setTimeout(next, 500); };
+    if (root.classList.contains('loading')) document.addEventListener('loader:done', startTyping, { once: true });
+    else startTyping();
   }
 
   // Highlight the nav link for the section in view

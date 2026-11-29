@@ -108,13 +108,77 @@ p { margin: 0 0 1em; }
 .brand b { color: var(--accent); }
 .brand:hover { text-decoration: none; }
 .brand-mark {
-  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
-  font-size: 13px; font-weight: 800; letter-spacing: 0; color: #fff;
+  display: block; flex: none; width: 48px; height: 48px; border-radius: 50%; overflow: hidden;
   background: linear-gradient(135deg, var(--accent), var(--c-data));
   box-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 35%, transparent);
   transition: transform .2s;
 }
-.brand:hover .brand-mark { transform: rotate(-6deg) scale(1.05); }
+.brand-mark svg { display: block; width: 100%; height: 100%; }
+.brand:hover .brand-mark { transform: rotate(-6deg) scale(1.08); }
+
+/* Avatar artwork (colors are easy to tweak here) */
+.av {
+  --av-skin: #c98d63; --av-skin-shade: #a86f4a; --av-hair: #1d1a19;
+  --av-top: #0f172a; --av-trim: #5aa9ff;
+}
+.av .av-skin { fill: var(--av-skin); }
+.av .av-neck { fill: var(--av-skin-shade); }
+.av .av-hair { fill: var(--av-hair); }
+.av .av-top { fill: var(--av-top); }
+.av .av-collar { fill: none; stroke: #1e293b; stroke-width: 3; stroke-linecap: round; }
+.av .av-string { fill: none; stroke: var(--av-trim); stroke-width: 1.6; stroke-linecap: round; }
+.av .av-brow { fill: none; stroke: var(--av-hair); stroke-width: 2; stroke-linecap: round; }
+.av .av-white { fill: #fff; }
+.av .av-pupil { fill: #1b1b22; }
+.av .av-glint { fill: #fff; }
+.av .av-cheek { fill: #e86b6b; opacity: .22; }
+.av .av-nose { fill: none; stroke: var(--av-skin-shade); stroke-width: 1.4; stroke-linecap: round; }
+.av .av-smile { fill: none; stroke: #6e2f25; stroke-width: 1.8; stroke-linecap: round; transition: opacity .2s; }
+.av .av-grin { fill: #6e2f25; opacity: 0; transition: opacity .2s; }
+.av.av-happy .av-smile { opacity: 0; }
+.av.av-happy .av-grin { opacity: 1; }
+.av .av-eyes { transform-box: fill-box; transform-origin: center; animation: av-blink 5.2s infinite; }
+.hero-figure .av .av-eyes { animation-delay: 1.7s; }
+@keyframes av-blink { 0%, 93%, 100% { transform: scaleY(1); } 95.5% { transform: scaleY(.08); } }
+
+/* Avatar standing to the right of the hero terminal, leaning on its top corner.
+   The figure is drawn 1:1 in px: the terminal's top edge sits at y=160 (the wrap's padding-top). */
+.term-wrap { position: relative; min-width: 0; padding: 160px 90px 0 0; }
+.term-wrap .term { position: relative; z-index: 1; }
+.hero-figure {
+  --fig-hood: #3a5280; --fig-hood-dark: #2b3e63; --fig-jeans: #2a3a5c; --fig-shoe: #f1f5f9;
+  position: absolute; z-index: 2; top: 0; right: 0; width: 210px; height: 530px; pointer-events: none;
+  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, .22));
+}
+.fig-body { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.fig-head { position: absolute; left: 84px; top: 9px; width: 101px; height: 112px; }
+.fig-head svg { display: block; width: 100%; height: 100%; }
+.hero-figure .av { --av-top: var(--fig-hood); }
+.hero-figure .av .av-collar, .hero-figure .av .av-string { display: none; }
+.fig-shadow { fill: #0f172a; opacity: .18; }
+.fig-leg { fill: none; stroke: var(--fig-jeans); stroke-width: 30; stroke-linecap: round; }
+.fig-leg.front { stroke: color-mix(in srgb, var(--fig-jeans) 88%, #fff); }
+.fig-shoe { fill: var(--fig-shoe); stroke: #94a3b8; stroke-width: 1.5; }
+.fig-sleeve { fill: none; stroke: var(--fig-hood); stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
+.fig-cuff { stroke: var(--fig-hood-dark); stroke-width: 5; stroke-linecap: round; }
+.fig-hand { fill: #c98d63; }
+.fig-neck { fill: #a86f4a; }
+.fig-hood { fill: var(--fig-hood); }
+.fig-collar { fill: none; stroke: var(--fig-hood-dark); stroke-width: 6; stroke-linecap: round; }
+.fig-string { fill: none; stroke: #e2e8f0; stroke-width: 2; stroke-linecap: round; }
+.fig-pocket { fill: var(--fig-hood-dark); }
+/* Wide screens: let the figure hang into the page margin so the terminal keeps its width */
+@media (min-width: 1200px) { .term-wrap { padding-right: 60px; } .hero-figure { right: -30px; } }
+/* Phones: no room beside the terminal, so just the head peeks over its top edge */
+@media (max-width: 639px) {
+  .term-wrap { padding: 104px 0 0; }
+  .hero-figure { z-index: 0; right: 20px; width: 101px; height: 112px; }
+  .fig-body { display: none; }
+  .fig-head { left: 0; top: 0; }
+}
+/* Without JS there is no head, so leave the figure out entirely */
+.hero-figure:has(.fig-head:empty) { display: none; }
+.term-wrap:has(.fig-head:empty) { padding: 0; }
 .nav-links a.active { color: var(--text); }
 .nav-links a:not(.btn) { position: relative; }
 .nav-links a:not(.btn).active::after {
@@ -143,7 +207,7 @@ p { margin: 0 0 1em; }
 .nav-toggle { display: none; background: none; border: 0; width: 40px; height: 40px; cursor: pointer; padding: 8px; }
 .nav-toggle span { display: block; height: 2px; background: var(--text); margin: 5px 0; border-radius: 2px; transition: transform .2s, opacity .2s; }
 
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .nav-toggle { display: block; }
   .nav-links {
     position: absolute; top: 60px; left: 0; right: 0;
@@ -444,7 +508,7 @@ p { margin: 0 0 1em; }
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .bar { transition: none; }
-  .dot::after, .cursor { animation: none; }
+  .dot::after, .cursor, .av .av-eyes { animation: none; }
   .term { transform: none; }
   .js .case.reveal, .js .case.reveal.in { opacity: 1; transform: none; transition: none; }
   .case::before, .case .diagram { transform: none; }
