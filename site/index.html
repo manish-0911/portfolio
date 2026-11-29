@@ -97,6 +97,13 @@
     .lw-pct { width: 5ch; text-align: right; color: #f1f5f9; font-weight: 500; }
     .lw-status { margin: 16px 0 0; font-size: 12px; color: #7c8aa5; letter-spacing: .06em; transition: color .3s; }
     .lw-done .lw-status { color: #34d399; }
+    /* Hand-off: the avatar glides from the desk into its spot beside the hero terminal */
+    .lw-avatar { transition: opacity .2s; }
+    .lw-handoff .lw-avatar, .lw-handoff .lw-wave { opacity: 0; }
+    .lw-flyer { pointer-events: none; will-change: transform; }
+    .lw-flyer .fig-body { opacity: 0; transition: opacity .55s ease .1s; }
+    .lw-flyer.lw-go { transform: none !important; transition: transform .85s cubic-bezier(.6, 0, .2, 1); }
+    .lw-flyer.lw-go .fig-body { opacity: 1; }
   </style>
 </head>
 <body>
@@ -113,7 +120,7 @@
       <text class="lw-glyph" x="80" y="122">$_</text>
       <text class="lw-glyph" x="238" y="122">✓</text>
       <!-- Same artwork as the nav avatar, scaled up -->
-      <g transform="translate(70 14) scale(1.6)">
+      <g class="lw-avatar" transform="translate(70 14) scale(1.6)">
         <g class="lw-shoulders">
           <path d="M12 100C14 80 30 71 50 71s36 9 38 29Z" fill="#3a5280"/>
           <path d="M36 74c5 8 23 8 28 0" fill="none" stroke="#2b3e63" stroke-width="3" stroke-linecap="round"/>
@@ -249,11 +256,45 @@
         el.setAttribute('aria-valuenow', 100);
         el.classList.add('lw-done');
         status.textContent = 'deployed · welcome!';
-        setTimeout(finish, 1100);
+        setTimeout(handoff, 900);
       }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
+
+    // At 100%: unlock the page, then fly a copy of the hero figure from the desk avatar's
+    // position/size to the figure's real spot (FLIP, transform only), fading its body in.
+    // Falls back to a plain fade when the figure isn't shown (phones) or isn't on screen.
+    function handoff() {
+      if (finished) return;
+      finish(); // first, so the measurements below include the page's scrollbar
+      var fig = document.querySelector('.hero-figure'), head = fig && fig.querySelector('.fig-head'),
+          body = fig && fig.querySelector('.fig-body');
+      if (!head || !head.firstChild || getComputedStyle(body).display === 'none') return;
+      var hr = head.getBoundingClientRect();
+      if (!hr.width || hr.top < 0 || hr.bottom > window.innerHeight) return;
+      var sr = scene.getBoundingClientRect(), fr = fig.getBoundingClientRect();
+      // Map avatar-artwork units to screen px on both ends (loader: translate(70 14) scale(1.6) in a 300-wide
+      // viewBox; hero head: viewBox "22 12 56 62"), then find the transform that lays the hero head over the desk one.
+      var ss = sr.width / 300, k1 = ss * 1.6, k2 = hr.width / 56;
+      var o1x = sr.left + 70 * ss, o1y = sr.top + 14 * ss, o2x = hr.left - 22 * k2, o2y = hr.top - 12 * k2;
+      var sc = k1 / k2, dx = o1x - fr.left - sc * (o2x - fr.left), dy = o1y - fr.top - sc * (o2y - fr.top);
+      var fly = fig.cloneNode(true);
+      fly.classList.add('lw-flyer');
+      fly.style.cssText = 'position:fixed;margin:0;right:auto;bottom:auto;z-index:1001;transform-origin:0 0;' +
+        'left:' + fr.left + 'px;top:' + fr.top + 'px;transform:translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
+      var flyHead = fly.querySelector('.fig-head svg');
+      if (flyHead) flyHead.classList.add('av-happy'); // keep the grin through the move
+      document.body.appendChild(fly);
+      fig.style.visibility = 'hidden';
+      el.classList.add('lw-handoff');
+      fly.getBoundingClientRect(); // commit the start position before transitioning
+      fly.classList.add('lw-go');
+      var landed = false;
+      var land = function () { if (landed) return; landed = true; fig.style.visibility = ''; fly.remove(); };
+      fly.addEventListener('transitionend', function (e) { if (e.target === fly && e.propertyName === 'transform') land(); });
+      setTimeout(land, 1300);
+    }
 
     var finished = false;
     function finish() {
