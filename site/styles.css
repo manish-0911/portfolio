@@ -451,3 +451,42 @@ p { margin: 0 0 1em; }
   .js .diagram .d-item { opacity: 1; transform: none; transition: none; }
   .packet { display: none; }
 }
+
+/* ============ Cinematic 3D backdrop (scene.js) ============ */
+#scene {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1;
+  pointer-events: none; opacity: 0; transition: opacity 1.2s ease;
+}
+.has-scene #scene { opacity: 1; }
+.has-scene.scene-dim #scene { opacity: .34; }
+/* Past the hero, a soft depth-of-field blur keeps the page text in focus */
+@media (pointer: fine) {
+  #scene { transition: opacity 1.2s ease, filter 1.2s ease; }
+  .has-scene.scene-dim #scene { filter: blur(2px); }
+}
+/* The 3D floor grid replaces the flat CSS grid behind the hero */
+.has-scene .hero-wrap::after { opacity: .55; }
+.has-scene .hero-wrap::before {
+  background-image: linear-gradient(90deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 75%, transparent) 40%, transparent 62%);
+  background-size: auto; -webkit-mask-image: none; mask-image: none;
+}
+@media (max-width: 999px) {
+  .has-scene .hero-wrap::before { background-image: linear-gradient(180deg, color-mix(in srgb, var(--bg) 70%, transparent), color-mix(in srgb, var(--bg) 45%, transparent)); }
+}
+
+#scene-hud {
+  position: fixed; left: 16px; bottom: 16px; z-index: 5; pointer-events: none;
+  font-family: var(--mono); font-size: 12px; color: var(--muted);
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px 5px 26px;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease;
+}
+#scene-hud::before {
+  content: ""; position: absolute; left: 11px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px;
+  border-radius: 50%; background: var(--c-ops); box-shadow: 0 0 8px var(--c-ops);
+}
+#scene-hud.show { opacity: 1; transform: none; }
+.scene-dim #scene-hud.show { opacity: .9; }
+@media (max-width: 700px) { #scene-hud { font-size: 11px; max-width: calc(100vw - 32px); } }
+@media (prefers-reduced-motion: reduce) { #scene { transition: none; } #scene-hud { display: none; } }
