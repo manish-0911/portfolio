@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="Manish Kumar, DevOps Engineer: I build secure, automated AWS infrastructure. 70% fewer security findings, SOC 2 Type I and II, 40% faster deploys." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://portfolio.manish.devops.living/" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b6bcb'/><text x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'>MK</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
@@ -26,9 +26,222 @@
     // Apply saved theme before paint to avoid a flash.
     document.documentElement.classList.add('js');
     try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    // Intro loader: once per browser session, and never for reduced-motion visitors.
+    try {
+      if (!sessionStorage.getItem('booted') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('loading');
+      }
+    } catch (e) {}
   </script>
+  <style>
+    /* Intro loader (inline so it never depends on a cached stylesheet). Only transform/opacity animate. */
+    #loader { display: none; }
+    .loading, .loading body { overflow: hidden; }
+    .loading #loader, #loader.ld-out {
+      position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; justify-content: center;
+      background: radial-gradient(120% 80% at 50% 0%, #131c3a 0%, #070b18 65%); color: #e8ecf5;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      transition: opacity .55s ease; user-select: none; -webkit-user-select: none; touch-action: none; cursor: pointer;
+    }
+    #loader.ld-out { opacity: 0; pointer-events: none; }
+    .ld-brand { text-align: center; font: 800 20px/1.2 Inter, system-ui, sans-serif; letter-spacing: -.02em; margin-bottom: 18px; }
+    .ld-brand b { color: #5aa9ff; }
+    .ld-brand span { display: block; margin-top: 6px; font: 500 12px/1 "JetBrains Mono", monospace; color: #7c8aa5; letter-spacing: .08em; text-transform: uppercase; }
+    .ld-skip {
+      position: absolute; top: 16px; right: 16px; font: 500 12px/1 "JetBrains Mono", monospace; color: #a3adc4;
+      background: rgba(255,255,255,.04); border: 1px solid #26324f; border-radius: 999px; padding: 8px 14px; cursor: pointer;
+    }
+    .ld-skip:hover, .ld-skip:focus-visible { color: #fff; border-color: #5aa9ff; }
+    .ld-stage { position: relative; height: 190px; overflow: hidden; }
+    .ld-streak { position: absolute; left: 0; height: 2px; width: 90px; border-radius: 2px; will-change: transform;
+      background: linear-gradient(90deg, transparent, rgba(148,163,184,.55)); }
+    .ld-sign { position: absolute; left: 0; bottom: 64px; will-change: transform; }
+    .ld-sign span {
+      display: block; padding: 6px 10px; font-size: 12px; font-weight: 500; letter-spacing: .06em; white-space: nowrap;
+      color: #cbd5e1; background: #0e1730; border: 1.5px solid #3a4d78; border-radius: 6px; transition: color .3s, border-color .3s, background .3s;
+    }
+    .ld-sign::after { content: ""; display: block; width: 3px; height: 46px; margin: 0 auto; background: #3a4d78; }
+    .ld-sign.passed span { color: #34d399; border-color: #34d399; background: #0b2a24; }
+    .ld-sign.passed span::before { content: "✓ "; }
+    .ld-sign.finish span { color: #0b1222; border-color: #fff; font-weight: 700;
+      background: repeating-conic-gradient(#fff 0 25%, #cbd5e1 0 50%) 0 0 / 12px 12px; }
+    .ld-car { position: absolute; left: 0; bottom: 30px; width: 200px; will-change: transform; }
+    .ld-car svg { display: block; width: 100%; overflow: visible; }
+    .ld-flame { opacity: 0; transform-box: fill-box; transform-origin: 100% 50%; }
+    .ld-road { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: #0d1427; border-top: 2px solid #26324f; overflow: hidden; }
+    .ld-dashes { position: absolute; left: 0; top: 15px; height: 4px; width: calc(100% + 120px); will-change: transform;
+      background: repeating-linear-gradient(90deg, #475569 0 60px, transparent 60px 120px); }
+    .ld-hud { display: flex; flex-direction: column; align-items: center; margin-top: 22px; }
+    .ld-gauge { width: 150px; }
+    .ld-gauge svg { display: block; width: 100%; overflow: visible; }
+    .ld-stagetext { margin-top: 6px; font-size: 13px; color: #a3adc4; min-height: 1.4em; }
+    .ld-hint { margin-top: 14px; font-size: 12px; color: #6b7894; }
+    .ld-hint kbd { font: inherit; color: #cbd5e1; border: 1px solid #3a4d78; border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; }
+    .ld-boost .ld-hint { color: #f5b544; }
+    @media (max-width: 600px) { .ld-car { width: 150px; } .ld-stage { height: 170px; } }
+  </style>
 </head>
 <body>
+  <!-- ============ INTRO LOADER: a supercar drives the deploy pipeline while the page (fonts, Three.js, 3D scene) loads ============ -->
+  <div id="loader" role="progressbar" aria-label="Loading the portfolio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <button class="ld-skip" type="button">Skip intro</button>
+    <div class="ld-brand">Manish<b>.</b>Kumar<span>deploying portfolio</span></div>
+    <div class="ld-stage" aria-hidden="true">
+      <div class="ld-streaks"></div>
+      <div class="ld-sign" data-at="25"><span>BUILD</span></div>
+      <div class="ld-sign" data-at="50"><span>TEST</span></div>
+      <div class="ld-sign" data-at="75"><span>SCAN</span></div>
+      <div class="ld-sign finish" data-at="100"><span>DEPLOY</span></div>
+      <div class="ld-road"><div class="ld-dashes"></div></div>
+      <div class="ld-car">
+        <svg viewBox="-40 0 260 72" focusable="false">
+          <defs>
+            <linearGradient id="ld-paint" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#5aa9ff"/></linearGradient>
+            <linearGradient id="ld-fire" x1="1" x2="0"><stop offset="0" stop-color="#fde68a"/><stop offset=".45" stop-color="#fb923c"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></linearGradient>
+            <linearGradient id="ld-beam" x1="0" x2="1"><stop offset="0" stop-color="#fef3c7" stop-opacity=".35"/><stop offset="1" stop-color="#fef3c7" stop-opacity="0"/></linearGradient>
+          </defs>
+          <ellipse cx="112" cy="70" rx="104" ry="4" fill="#000" opacity=".45"/>
+          <path class="ld-flame" d="M6 44-36 40-16 48-40 56 6 52Z" fill="url(#ld-fire)"/>
+          <path d="M217 46 290 32V62Z" fill="url(#ld-beam)"/>
+          <path d="M0 28h26v4H2Z" fill="#1e293b"/><rect x="15" y="31" width="4" height="6" fill="#1e293b"/>
+          <path d="M6 54V42q2-6 12-7l42-3q36-12 58-12l18 1q14 1 36 13l32 6q12 3 14 10l-2 5q-2 2-8 2H12q-6 0-6-3Z" fill="url(#ld-paint)"/>
+          <path d="M92 31q16-9 28-8l14 .5q10 1.5 26 9.5Z" fill="#0b1222"/>
+          <path d="M130 23.5V32" stroke="#5aa9ff" stroke-width="2" opacity=".6"/>
+          <path d="M140 46l20-2-2 6h-16Z" fill="#0b1222" opacity=".7"/>
+          <path d="M24 44h176" stroke="#fff" stroke-width="1.5" opacity=".25"/>
+          <path d="M206 41l11 4-9 1Z" fill="#fef3c7"/>
+          <rect x="6" y="39" width="5" height="6" rx="1" fill="#f87171"/>
+          <circle cx="50" cy="56" r="17" fill="#0b1222"/><circle cx="174" cy="56" r="17" fill="#0b1222"/>
+          <g class="ld-wheel" data-cx="50"><circle cx="50" cy="56" r="13" fill="#111827" stroke="#334155" stroke-width="3"/><circle cx="50" cy="56" r="7.5" fill="#94a3b8"/><path d="M50 48.5v15M42.5 56h15" stroke="#475569" stroke-width="2.5"/></g>
+          <g class="ld-wheel" data-cx="174"><circle cx="174" cy="56" r="13" fill="#111827" stroke="#334155" stroke-width="3"/><circle cx="174" cy="56" r="7.5" fill="#94a3b8"/><path d="M174 48.5v15M166.5 56h15" stroke="#475569" stroke-width="2.5"/></g>
+        </svg>
+      </div>
+    </div>
+    <div class="ld-hud">
+      <div class="ld-gauge" aria-hidden="true">
+        <svg viewBox="0 0 120 96" focusable="false">
+          <defs><linearGradient id="ld-arc" x1="0" x2="1"><stop offset="0" stop-color="#34d399"/><stop offset=".6" stop-color="#5aa9ff"/><stop offset="1" stop-color="#f5b544"/></linearGradient></defs>
+          <path d="M12 66a48 48 0 0 1 96 0" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+          <path class="ld-arc" d="M12 66a48 48 0 0 1 96 0" fill="none" stroke="url(#ld-arc)" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+          <line class="ld-needle" x1="60" y1="66" x2="60" y2="30" stroke="#f5b544" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 60 66)"/>
+          <circle cx="60" cy="66" r="4.5" fill="#f5b544"/>
+          <text class="ld-num" x="60" y="92" text-anchor="middle" fill="#fff" font-size="18" font-weight="700" font-family="JetBrains Mono, monospace">0%</text>
+        </svg>
+      </div>
+      <div class="ld-stagetext">$ terraform apply · building…</div>
+      <p class="ld-hint">Hold <kbd>Space</kbd> or press &amp; hold to boost</p>
+    </div>
+  </div>
+  <script>
+  (function () {
+    var root = document.documentElement, el = document.getElementById('loader');
+    if (!el || !root.classList.contains('loading')) { if (el) el.remove(); return; }
+    var q = function (s) { return el.querySelector(s); };
+    var stage = q('.ld-stage'), car = q('.ld-car'), dashes = q('.ld-dashes'), num = q('.ld-num'), arc = q('.ld-arc'),
+        needle = q('.ld-needle'), flame = q('.ld-flame'), stageText = q('.ld-stagetext'), streakWrap = q('.ld-streaks');
+    var wheels = Array.prototype.slice.call(el.querySelectorAll('.ld-wheel'));
+    var signs = Array.prototype.map.call(el.querySelectorAll('.ld-sign'), function (s) { return { el: s, at: +s.getAttribute('data-at'), passed: false }; });
+    var TEXT = [[100, '✓ live on CloudFront'], [75, '$ aws s3 sync · deploying…'], [50, '$ securityhub scan · scanning…'], [25, '$ npm test · running tests…'], [0, '$ terraform apply · building…']];
+    var W = stage.clientWidth, carW = car.offsetWidth;
+    window.addEventListener('resize', function () { W = stage.clientWidth; carW = car.offsetWidth; });
+
+    var streaks = [];
+    for (var n = 0; n < 7; n++) {
+      var s = document.createElement('i'); s.className = 'ld-streak'; s.style.top = (10 + n * 17) + 'px';
+      streakWrap.appendChild(s); streaks.push({ el: s, x: Math.random() * W, k: 1.3 + Math.random() * 1.5 });
+    }
+
+    // Real progress milestones. A gentle time-based creep keeps the car moving between them,
+    // but 100% is only reached once the page has actually finished loading.
+    var t0 = performance.now(), floor = 0, real = false;
+    var reach = function (v) { if (v > floor) floor = v; };
+    try { document.fonts.ready.then(function () { reach(30); }); } catch (e) {}
+    try {
+      new PerformanceObserver(function (list) {
+        list.getEntries().forEach(function (e) { if (e.name.indexOf('three.module') > -1) reach(60); });
+      }).observe({ type: 'resource', buffered: true });
+    } catch (e) {}
+    document.addEventListener('DOMContentLoaded', function () { reach(80); });
+    var ready = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { real = true; }); }); };
+    if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
+    setTimeout(function () { real = true; }, 8000); // never hold the visitor longer than this
+
+    // Boost: hold Space / → / pointer
+    var boost = false;
+    el.addEventListener('pointerdown', function (e) { if (!e.target.closest('.ld-skip')) boost = true; });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { el.addEventListener(t, function () { boost = false; }); });
+    var onKey = function (e) {
+      if (e.key === 'Escape') return finish();
+      if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); boost = e.type === 'keydown'; }
+    };
+    document.addEventListener('keydown', onKey); document.addEventListener('keyup', onKey);
+    q('.ld-skip').addEventListener('click', function () { finish(); });
+
+    var shown = 0, b = 0, dist = 0, exitX = 0, exitV = 0, exiting = false, gone = false, last = t0, lastAria = -1, lastText = '';
+    function frame(now) {
+      if (gone) return;
+      // Progress uses real elapsed time (so a slow frame rate can't stall it); motion uses a capped step.
+      var realDt = Math.min(0.5, (now - last) / 1000), dt = Math.min(0.05, realDt); last = now;
+      var elapsed = now - t0;
+      b += ((boost || exiting ? 1 : 0) - b) * Math.min(1, dt * 6);
+      var done = real && elapsed > 1100;
+      var target = done ? 100 : Math.min(95, Math.max(floor, 85 * (1 - Math.exp(-elapsed / 2200))));
+      shown += (target - shown) * Math.min(1, realDt * (done ? 4 : 2.5) * (1 + b * 2));
+      if (done && shown > 99.5) shown = 100;
+
+      var speed = 520 + b * 1100 + exitV;
+      dist += speed * dt;
+      dashes.style.transform = 'translate3d(' + (-(dist % 120)).toFixed(1) + 'px,0,0)';
+      var ang = (dist / (carW * 0.05) * 57.3) % 360; // wheel radius ≈ 5% of the car width
+      wheels.forEach(function (w) { w.setAttribute('transform', 'rotate(' + ang.toFixed(1) + ' ' + w.getAttribute('data-cx') + ' 56)'); });
+
+      if (exiting) { exitV += 2400 * dt; exitX += exitV * dt; }
+      var carX = W * 0.18 + b * 34 + exitX, bob = Math.sin(now / 45) * 0.7 * (1 + b);
+      car.style.transform = 'translate3d(' + carX.toFixed(1) + 'px,' + bob.toFixed(2) + 'px,0) rotate(' + (-b * 1.2).toFixed(2) + 'deg)';
+      flame.style.opacity = b.toFixed(2);
+      flame.style.transform = 'scaleX(' + (0.55 + b * 0.6 + Math.random() * 0.3 * b).toFixed(2) + ')';
+      streakWrap.style.opacity = (0.2 + b * 0.8).toFixed(2);
+      streaks.forEach(function (s) {
+        s.x -= speed * s.k * dt;
+        if (s.x < -100) s.x = W + Math.random() * W * 0.4;
+        s.el.style.transform = 'translate3d(' + s.x.toFixed(1) + 'px,0,0)';
+      });
+
+      // Pipeline signs approach as progress climbs and turn green once passed
+      var spacing = W * 0.6 / 25;
+      signs.forEach(function (s) {
+        var x = W * 0.18 + carW * 0.62 + (s.at - shown) * spacing;
+        s.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+        var p = shown >= s.at;
+        if (p !== s.passed) { s.passed = p; s.el.classList.toggle('passed', p); }
+      });
+
+      arc.style.strokeDashoffset = (100 - shown).toFixed(2);
+      needle.setAttribute('transform', 'rotate(' + (-90 + shown * 1.8).toFixed(1) + ' 60 66)');
+      var pct = Math.floor(shown);
+      num.textContent = pct + '%';
+      if (pct - lastAria >= 10 || pct === 100) { lastAria = pct; el.setAttribute('aria-valuenow', pct); }
+      for (var i = 0; i < TEXT.length; i++) if (pct >= TEXT[i][0]) { if (TEXT[i][1] !== lastText) { lastText = TEXT[i][1]; stageText.textContent = lastText; } break; }
+      el.classList.toggle('ld-boost', b > 0.5);
+
+      if (shown >= 100 && !exiting) { exiting = true; setTimeout(finish, 700); } // drive off, then reveal
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    var finished = false;
+    function finish() {
+      if (finished) return; finished = true;
+      document.removeEventListener('keydown', onKey); document.removeEventListener('keyup', onKey);
+      try { sessionStorage.setItem('booted', '1'); } catch (e) {}
+      el.classList.add('ld-out');
+      root.classList.remove('loading');
+      document.dispatchEvent(new Event('loader:done'));
+      setTimeout(function () { gone = true; el.remove(); }, 600);
+    }
+  })();
+  </script>
+
   <a class="skip" href="#main">Skip to content</a>
   <canvas id="scene" aria-hidden="true"></canvas>
   <div id="scene-hud" aria-hidden="true"></div>
@@ -36,7 +249,39 @@
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
       <a class="brand" href="#top" aria-label="Manish Kumar, home">
-        <span class="brand-mark" aria-hidden="true">MK</span>
+        <span class="brand-mark" aria-hidden="true">
+          <!-- Illustrated avatar. script.js clones it into the hero and makes the eyes/head follow the pointer. -->
+          <svg class="av" viewBox="21 14 58 58" focusable="false">
+            <path class="av-top" d="M12 100C14 80 30 71 50 71s36 9 38 29Z"/>
+            <path class="av-collar" d="M36 74c5 8 23 8 28 0"/>
+            <path class="av-string" d="M45 79v9M55 79v9"/>
+            <rect class="av-neck" x="44" y="58" width="12" height="16" rx="5"/>
+            <g class="av-head">
+              <ellipse class="av-skin" cx="30.5" cy="46" rx="4" ry="6"/>
+              <ellipse class="av-skin" cx="69.5" cy="46" rx="4" ry="6"/>
+              <ellipse class="av-skin" cx="50" cy="44" rx="20" ry="23"/>
+              <path class="av-hair" d="M29 43c-3-19 8-28 22-28s25 8 20 28c-2-9-8-14-17-13-8 1-16-1-21 4-2 3-3 6-4 9Z"/>
+              <g class="av-face">
+                <path class="av-brow" d="M38.5 37.5q4.5-2.8 9 0M52.5 37.5q4.5-2.8 9 0"/>
+                <g class="av-eyes">
+                  <ellipse class="av-white" cx="43" cy="45" rx="4.2" ry="4.6"/>
+                  <ellipse class="av-white" cx="57" cy="45" rx="4.2" ry="4.6"/>
+                  <g class="av-pupils">
+                    <circle class="av-pupil" cx="43" cy="45.5" r="2.4"/>
+                    <circle class="av-pupil" cx="57" cy="45.5" r="2.4"/>
+                    <circle class="av-glint" cx="43.9" cy="44.5" r=".75"/>
+                    <circle class="av-glint" cx="57.9" cy="44.5" r=".75"/>
+                  </g>
+                </g>
+                <circle class="av-cheek" cx="37.5" cy="53" r="3"/>
+                <circle class="av-cheek" cx="62.5" cy="53" r="3"/>
+                <path class="av-nose" d="M50 47.5q-1.8 4 .6 4.6"/>
+                <path class="av-smile" d="M44 56.5q6 4.5 12 0"/>
+                <path class="av-grin" d="M43 55.5q7 9 14 0Z"/>
+              </g>
+            </g>
+          </svg>
+        </span>
         <span class="brand-text">Manish<b>.</b>Kumar</span>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
@@ -84,6 +329,32 @@
       </ul>
       </div>
 
+      <div class="term-wrap">
+      <!-- Avatar standing beside the terminal, elbow on its corner. script.js puts the tracking head in .fig-head. -->
+      <div class="hero-figure" aria-hidden="true">
+        <svg class="fig-body" viewBox="-50 0 210 530" focusable="false">
+          <ellipse class="fig-shadow" cx="112" cy="524" rx="54" ry="5"/>
+          <!-- legs, crossed at the ankle: the left leg (viewer's left) crosses over in front -->
+          <path class="fig-leg" d="M122 328Q118 420 100 506"/>
+          <path class="fig-shoe" d="M84 504h28v13H76v-4q0-9 8-9Z"/>
+          <path class="fig-leg front" d="M92 328Q92 420 124 506"/>
+          <path class="fig-shoe" d="M112 504h32q8 0 8 9v4H112Z"/>
+          <!-- arm on the hip (behind the torso) -->
+          <path class="fig-sleeve" d="M118 142Q152 200 150 226L132 294"/>
+          <circle class="fig-hand" cx="128" cy="300" r="10"/>
+          <!-- neck + hoodie -->
+          <rect class="fig-neck" x="73" y="100" width="22" height="34" rx="8"/>
+          <path class="fig-hood" d="M50 142Q52 126 70 124L98 122Q122 122 128 140L138 336Q108 346 80 340Z"/>
+          <path class="fig-collar" d="M66 126Q84 146 102 124"/>
+          <path class="fig-string" d="M78 136l-2 24M92 136l1 24"/>
+          <path class="fig-pocket" d="M86 268Q110 263 130 268L132 302Q108 307 88 302Z"/>
+          <!-- leaning arm: elbow on the terminal's top edge, hand over the corner -->
+          <path class="fig-sleeve" d="M62 142 26 151-16 153"/>
+          <path class="fig-cuff" d="M-14 145v16"/>
+          <path class="fig-hand" d="M-22 146q-14-2-15 10 0 9 5 14 3 3 5 0l1-6q2 7 5 6 3-1 2-7 3 5 5 2 3-6-3-18Z"/>
+        </svg>
+        <div class="fig-head"></div>
+      </div>
       <div class="term" role="img" aria-label="Terminal: DevOps Engineer, AWS Certified Solutions Architect Associate. Terraform apply creates an ECS Fargate service, a Lambda function with X-Ray tracing and a WAF web ACL. Security findings reduced from 30,000 plus to about 9,000, down 70 percent.">
         <div class="term-bar" aria-hidden="true">
           <span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>
@@ -102,6 +373,7 @@
           <div class="ln"><span class="ok">✓</span> SOC 2 Type I &amp; II <span class="m">· continuous remediation</span></div>
           <div class="ln sp last"><span class="p">❯</span> <span class="cursor"></span></div>
         </div>
+      </div>
       </div>
     </section>
     </div>
