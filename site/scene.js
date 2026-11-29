@@ -19,6 +19,15 @@ if (canvas && !saveData) {
 }
 
 function init() {
+  // Pin the canvas behind the page here rather than relying only on styles.css:
+  // if a stale stylesheet is cached, an unstyled canvas would otherwise sit in the
+  // normal flow at full-screen size and push all page content below it.
+  Object.assign(canvas.style, {
+    position: 'fixed', top: '0', left: '0', width: '100vw', height: '100vh',
+    zIndex: '-1', pointerEvents: 'none', display: 'block',
+  });
+  if (hud) Object.assign(hud.style, { position: 'fixed', pointerEvents: 'none' });
+
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
