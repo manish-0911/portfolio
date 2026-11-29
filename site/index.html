@@ -38,193 +38,219 @@
     #loader { display: none; }
     .loading, .loading body { overflow: hidden; }
     .loading #loader, #loader.ld-out {
-      position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; justify-content: center;
-      background: radial-gradient(120% 80% at 50% 0%, #131c3a 0%, #070b18 65%); color: #e8ecf5;
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      transition: opacity .55s ease; user-select: none; -webkit-user-select: none; touch-action: none; cursor: pointer;
+      position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 16px; background: radial-gradient(110% 75% at 50% 30%, #131c3a 0%, #070b18 70%); color: #e8ecf5;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; transition: opacity .55s ease;
     }
     #loader.ld-out { opacity: 0; pointer-events: none; }
-    .ld-brand { text-align: center; font: 800 20px/1.2 Inter, system-ui, sans-serif; letter-spacing: -.02em; margin-bottom: 18px; }
-    .ld-brand b { color: #5aa9ff; }
-    .ld-brand span { display: block; margin-top: 6px; font: 500 12px/1 "JetBrains Mono", monospace; color: #7c8aa5; letter-spacing: .08em; text-transform: uppercase; }
     .ld-skip {
       position: absolute; top: 16px; right: 16px; font: 500 12px/1 "JetBrains Mono", monospace; color: #a3adc4;
       background: rgba(255,255,255,.04); border: 1px solid #26324f; border-radius: 999px; padding: 8px 14px; cursor: pointer;
     }
     .ld-skip:hover, .ld-skip:focus-visible { color: #fff; border-color: #5aa9ff; }
-    .ld-stage { position: relative; height: 190px; overflow: hidden; }
-    .ld-streak { position: absolute; left: 0; height: 2px; width: 90px; border-radius: 2px; will-change: transform;
-      background: linear-gradient(90deg, transparent, rgba(148,163,184,.55)); }
-    .ld-sign { position: absolute; left: 0; bottom: 64px; will-change: transform; }
-    .ld-sign span {
-      display: block; padding: 6px 10px; font-size: 12px; font-weight: 500; letter-spacing: .06em; white-space: nowrap;
-      color: #cbd5e1; background: #0e1730; border: 1.5px solid #3a4d78; border-radius: 6px; transition: color .3s, border-color .3s, background .3s;
+    .lw-scene { display: block; width: min(300px, 78vw); height: auto; overflow: visible; }
+    .lw-shoulders { animation: lw-type .26s ease-in-out infinite alternate; }
+    @keyframes lw-type { to { transform: translateY(.7px); } }
+    .lw-head { transform-origin: 50px 62px; animation: lw-nod 2.4s ease-in-out infinite; }
+    @keyframes lw-nod { 50% { transform: rotate(1.6deg); } }
+    .lw-eyes { transform-box: fill-box; transform-origin: center; animation: lw-blink 4.6s infinite; }
+    @keyframes lw-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+    .lw-facelight { animation: lw-flicker 1.3s ease-in-out infinite alternate; }
+    @keyframes lw-flicker { from { opacity: .16; } to { opacity: .07; } }
+    .lw-logo { animation: lw-pulse 1.1s ease-in-out infinite alternate; }
+    @keyframes lw-pulse { to { opacity: .4; } }
+    .lw-steam { opacity: 0; transform-box: fill-box; animation: lw-steam 2.8s ease-in-out infinite; }
+    .lw-steam + .lw-steam { animation-delay: 1.4s; }
+    @keyframes lw-steam { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: .6; } 100% { opacity: 0; transform: translateY(-10px); } }
+    .lw-glyph { opacity: 0; font: 600 11px "JetBrains Mono", monospace; fill: #5aa9ff; animation: lw-rise 3.2s ease-out infinite; }
+    .lw-glyph:nth-of-type(2) { animation-delay: .8s; fill: #34d399; }
+    .lw-glyph:nth-of-type(3) { animation-delay: 1.6s; fill: #b794ff; }
+    .lw-glyph:nth-of-type(4) { animation-delay: 2.4s; fill: #f5b544; }
+    @keyframes lw-rise { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(-46px); } }
+    .lw-grin, .lw-wave { opacity: 0; transition: opacity .25s; }
+    .lw-done .lw-smile { opacity: 0; }
+    .lw-done .lw-grin, .lw-done .lw-wave { opacity: 1; }
+    .lw-done .lw-head, .lw-done .lw-shoulders, .lw-done .lw-glyph { animation: none; }
+    .lw-forearm { transform-origin: 222px 130px; }
+    .lw-done .lw-forearm { animation: lw-wave .32s ease-in-out infinite alternate; }
+    @keyframes lw-wave { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+    .lw-term {
+      width: min(380px, 100%); margin-top: 4px; overflow: hidden; font-size: 12.5px;
+      background: #0b1222; border: 1px solid rgba(148,163,184,.18); border-radius: 12px; box-shadow: 0 24px 50px -20px rgba(0,0,0,.65);
     }
-    .ld-sign::after { content: ""; display: block; width: 3px; height: 46px; margin: 0 auto; background: #3a4d78; }
-    .ld-sign.passed span { color: #34d399; border-color: #34d399; background: #0b2a24; }
-    .ld-sign.passed span::before { content: "✓ "; }
-    .ld-sign.finish span { color: #0b1222; border-color: #fff; font-weight: 700;
-      background: repeating-conic-gradient(#fff 0 25%, #cbd5e1 0 50%) 0 0 / 12px 12px; }
-    .ld-car { position: absolute; left: 0; bottom: 30px; width: 200px; will-change: transform; }
-    .ld-car svg { display: block; width: 100%; overflow: visible; }
-    .ld-flame { opacity: 0; transform-box: fill-box; transform-origin: 100% 50%; }
-    .ld-road { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: #0d1427; border-top: 2px solid #26324f; overflow: hidden; }
-    .ld-dashes { position: absolute; left: 0; top: 15px; height: 4px; width: calc(100% + 120px); will-change: transform;
-      background: repeating-linear-gradient(90deg, #475569 0 60px, transparent 60px 120px); }
-    .ld-hud { display: flex; flex-direction: column; align-items: center; margin-top: 22px; }
-    .ld-gauge { width: 150px; }
-    .ld-gauge svg { display: block; width: 100%; overflow: visible; }
-    .ld-stagetext { margin-top: 6px; font-size: 13px; color: #a3adc4; min-height: 1.4em; }
-    .ld-hint { margin-top: 14px; font-size: 12px; color: #6b7894; }
-    .ld-hint kbd { font: inherit; color: #cbd5e1; border: 1px solid #3a4d78; border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; }
-    .ld-boost .ld-hint { color: #f5b544; }
-    @media (max-width: 600px) { .ld-car { width: 150px; } .ld-stage { height: 170px; } }
+    .lw-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #111a2e; border-bottom: 1px solid rgba(148,163,184,.12); }
+    .lw-bar i { width: 9px; height: 9px; border-radius: 50%; background: #f87171; }
+    .lw-bar i:nth-child(2) { background: #fbbf24; } .lw-bar i:nth-child(3) { background: #34d399; }
+    .lw-bar span { margin: 0 auto; padding-right: 30px; color: #7c8aa5; font-size: 11.5px; }
+    .lw-log { padding: 12px 16px 2px; line-height: 1.9; }
+    .lw-cmd { color: #f1f5f9; } .lw-cmd::before { content: "❯ "; color: #34d399; font-weight: 700; }
+    .lw-row { display: flex; align-items: center; gap: 10px; color: #55627a; transition: color .3s; }
+    .lw-row b { display: inline-grid; place-items: center; flex: none; width: 12px; height: 12px; line-height: 1; }
+    .lw-row b::before { content: "·"; }
+    .lw-row.active, .lw-row.done { color: #cbd5e1; }
+    .lw-row.active b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 2px solid #5aa9ff; border-right-color: transparent; animation: lw-spin .7s linear infinite; }
+    .lw-row.done b::before { content: "✓"; color: #34d399; font-weight: 700; }
+    @keyframes lw-spin { to { transform: rotate(360deg); } }
+    .lw-progress { display: flex; align-items: center; gap: 12px; padding: 8px 16px 14px; }
+    .lw-track { flex: 1; height: 6px; border-radius: 6px; background: #1e293b; overflow: hidden; }
+    .lw-fill { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #34d399, #5aa9ff); transform-origin: left; transform: scaleX(0); }
+    .lw-pct { width: 5ch; text-align: right; color: #f1f5f9; font-weight: 500; }
+    .lw-status { margin: 16px 0 0; font-size: 12px; color: #7c8aa5; letter-spacing: .06em; transition: color .3s; }
+    .lw-done .lw-status { color: #34d399; }
   </style>
 </head>
 <body>
-  <!-- ============ INTRO LOADER: a supercar drives the deploy pipeline while the page (fonts, Three.js, 3D scene) loads ============ -->
+  <!-- ============ INTRO LOADER: the avatar deploys the site while the page (fonts, Three.js, 3D scene) loads ============ -->
   <div id="loader" role="progressbar" aria-label="Loading the portfolio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <button class="ld-skip" type="button">Skip intro</button>
-    <div class="ld-brand">Manish<b>.</b>Kumar<span>deploying portfolio</span></div>
-    <div class="ld-stage" aria-hidden="true">
-      <div class="ld-streaks"></div>
-      <div class="ld-sign" data-at="25"><span>BUILD</span></div>
-      <div class="ld-sign" data-at="50"><span>TEST</span></div>
-      <div class="ld-sign" data-at="75"><span>SCAN</span></div>
-      <div class="ld-sign finish" data-at="100"><span>DEPLOY</span></div>
-      <div class="ld-road"><div class="ld-dashes"></div></div>
-      <div class="ld-car">
-        <svg viewBox="-40 0 260 72" focusable="false">
-          <defs>
-            <linearGradient id="ld-paint" x1="0" x2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#5aa9ff"/></linearGradient>
-            <linearGradient id="ld-fire" x1="1" x2="0"><stop offset="0" stop-color="#fde68a"/><stop offset=".45" stop-color="#fb923c"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></linearGradient>
-            <linearGradient id="ld-beam" x1="0" x2="1"><stop offset="0" stop-color="#fef3c7" stop-opacity=".35"/><stop offset="1" stop-color="#fef3c7" stop-opacity="0"/></linearGradient>
-          </defs>
-          <ellipse cx="112" cy="70" rx="104" ry="4" fill="#000" opacity=".45"/>
-          <path class="ld-flame" d="M6 44-36 40-16 48-40 56 6 52Z" fill="url(#ld-fire)"/>
-          <path d="M217 46 290 32V62Z" fill="url(#ld-beam)"/>
-          <path d="M0 28h26v4H2Z" fill="#1e293b"/><rect x="15" y="31" width="4" height="6" fill="#1e293b"/>
-          <path d="M6 54V42q2-6 12-7l42-3q36-12 58-12l18 1q14 1 36 13l32 6q12 3 14 10l-2 5q-2 2-8 2H12q-6 0-6-3Z" fill="url(#ld-paint)"/>
-          <path d="M92 31q16-9 28-8l14 .5q10 1.5 26 9.5Z" fill="#0b1222"/>
-          <path d="M130 23.5V32" stroke="#5aa9ff" stroke-width="2" opacity=".6"/>
-          <path d="M140 46l20-2-2 6h-16Z" fill="#0b1222" opacity=".7"/>
-          <path d="M24 44h176" stroke="#fff" stroke-width="1.5" opacity=".25"/>
-          <path d="M206 41l11 4-9 1Z" fill="#fef3c7"/>
-          <rect x="6" y="39" width="5" height="6" rx="1" fill="#f87171"/>
-          <circle cx="50" cy="56" r="17" fill="#0b1222"/><circle cx="174" cy="56" r="17" fill="#0b1222"/>
-          <g class="ld-wheel" data-cx="50"><circle cx="50" cy="56" r="13" fill="#111827" stroke="#334155" stroke-width="3"/><circle cx="50" cy="56" r="7.5" fill="#94a3b8"/><path d="M50 48.5v15M42.5 56h15" stroke="#475569" stroke-width="2.5"/></g>
-          <g class="ld-wheel" data-cx="174"><circle cx="174" cy="56" r="13" fill="#111827" stroke="#334155" stroke-width="3"/><circle cx="174" cy="56" r="7.5" fill="#94a3b8"/><path d="M174 48.5v15M166.5 56h15" stroke="#475569" stroke-width="2.5"/></g>
-        </svg>
+    <svg class="lw-scene" viewBox="0 0 300 210" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="lw-glow"><stop offset="0" stop-color="#5aa9ff" stop-opacity=".28"/><stop offset="1" stop-color="#5aa9ff" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="150" cy="150" rx="135" ry="72" fill="url(#lw-glow)"/>
+      <text class="lw-glyph" x="58" y="150">&lt;/&gt;</text>
+      <text class="lw-glyph" x="212" y="150">{ }</text>
+      <text class="lw-glyph" x="80" y="122">$_</text>
+      <text class="lw-glyph" x="238" y="122">✓</text>
+      <!-- Same artwork as the nav avatar, scaled up -->
+      <g transform="translate(70 14) scale(1.6)">
+        <g class="lw-shoulders">
+          <path d="M12 100C14 80 30 71 50 71s36 9 38 29Z" fill="#3a5280"/>
+          <path d="M36 74c5 8 23 8 28 0" fill="none" stroke="#2b3e63" stroke-width="3" stroke-linecap="round"/>
+          <path d="M45 79v9M55 79v9" stroke="#e2e8f0" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+        <rect x="44" y="58" width="12" height="16" rx="5" fill="#a86f4a"/>
+        <g class="lw-look"><g class="lw-head">
+          <ellipse cx="30.5" cy="46" rx="4" ry="6" fill="#c98d63"/>
+          <ellipse cx="69.5" cy="46" rx="4" ry="6" fill="#c98d63"/>
+          <ellipse cx="50" cy="44" rx="20" ry="23" fill="#c98d63"/>
+          <path d="M29 43c-3-19 8-28 22-28s25 8 20 28c-2-9-8-14-17-13-8 1-16-1-21 4-2 3-3 6-4 9Z" fill="#1d1a19"/>
+          <path d="M38.5 37.5q4.5-2.8 9 0M52.5 37.5q4.5-2.8 9 0" fill="none" stroke="#1d1a19" stroke-width="2" stroke-linecap="round"/>
+          <g class="lw-eyes">
+            <ellipse cx="43" cy="45" rx="4.2" ry="4.6" fill="#fff"/>
+            <ellipse cx="57" cy="45" rx="4.2" ry="4.6" fill="#fff"/>
+            <g class="lw-pupils">
+              <circle cx="43" cy="45.5" r="2.4" fill="#1b1b22"/><circle cx="57" cy="45.5" r="2.4" fill="#1b1b22"/>
+              <circle cx="43.9" cy="44.5" r=".75" fill="#fff"/><circle cx="57.9" cy="44.5" r=".75" fill="#fff"/>
+            </g>
+          </g>
+          <circle cx="37.5" cy="53" r="3" fill="#e86b6b" opacity=".22"/><circle cx="62.5" cy="53" r="3" fill="#e86b6b" opacity=".22"/>
+          <path d="M50 47.5q-1.8 4 .6 4.6" fill="none" stroke="#a86f4a" stroke-width="1.4" stroke-linecap="round"/>
+          <path class="lw-smile" d="M44 56.5q6 4.5 12 0" fill="none" stroke="#6e2f25" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="lw-grin" d="M43 55.5q7 9 14 0Z" fill="#6e2f25"/>
+          <ellipse class="lw-facelight" cx="50" cy="56" rx="19" ry="12" fill="#5aa9ff"/>
+        </g></g>
+      </g>
+      <!-- desk, laptop (lid facing the avatar) and coffee -->
+      <rect x="18" y="194" width="264" height="8" rx="4" fill="#1e2a47"/>
+      <path d="M98 194l7-46q1-4 5-4h80q4 0 5 4l7 46Z" fill="#cbd5e1"/>
+      <path d="M90 194h120l-5 6H95Z" fill="#94a3b8"/>
+      <path class="lw-logo" d="M143 172q0-7 7-7 5 0 6.5 4.5 5 .5 5 5.5 0 4.5-4.5 4.5h-12q-4 0-4-4 0-3.5 2-3.5Z" fill="#5aa9ff"/>
+      <g transform="translate(232 168)">
+        <path class="lw-steam" d="M6-3q-4-5 0-10t0-10" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+        <path class="lw-steam" d="M14-3q-4-5 0-10t0-10" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+        <rect width="20" height="26" rx="4" fill="#f1f5f9"/>
+        <path d="M20 6q9 0 9 7t-9 7" fill="none" stroke="#f1f5f9" stroke-width="3"/>
+        <rect x="4" y="9" width="12" height="3" rx="1.5" fill="#5aa9ff"/>
+      </g>
+      <!-- waving arm, shown at 100% -->
+      <g class="lw-wave">
+        <path d="M194 156 222 130" stroke="#3a5280" stroke-width="13" stroke-linecap="round"/>
+        <g class="lw-forearm">
+          <path d="M222 130 228 100" stroke="#3a5280" stroke-width="12" stroke-linecap="round"/>
+          <circle cx="229" cy="94" r="8.5" fill="#c98d63"/>
+        </g>
+      </g>
+    </svg>
+    <div class="lw-term">
+      <div class="lw-bar" aria-hidden="true"><i></i><i></i><i></i><span>deploy.log</span></div>
+      <div class="lw-log">
+        <div class="lw-cmd">./deploy portfolio</div>
+        <div class="lw-row" data-step="fonts"><b aria-hidden="true"></b>fonts loaded</div>
+        <div class="lw-row" data-step="three"><b aria-hidden="true"></b>three.js fetched</div>
+        <div class="lw-row" data-step="dom"><b aria-hidden="true"></b>page assembled</div>
+        <div class="lw-row" data-step="scene"><b aria-hidden="true"></b>3D scene rendered</div>
       </div>
+      <div class="lw-progress"><div class="lw-track"><i class="lw-fill"></i></div><span class="lw-pct">0%</span></div>
     </div>
-    <div class="ld-hud">
-      <div class="ld-gauge" aria-hidden="true">
-        <svg viewBox="0 0 120 96" focusable="false">
-          <defs><linearGradient id="ld-arc" x1="0" x2="1"><stop offset="0" stop-color="#34d399"/><stop offset=".6" stop-color="#5aa9ff"/><stop offset="1" stop-color="#f5b544"/></linearGradient></defs>
-          <path d="M12 66a48 48 0 0 1 96 0" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
-          <path class="ld-arc" d="M12 66a48 48 0 0 1 96 0" fill="none" stroke="url(#ld-arc)" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
-          <line class="ld-needle" x1="60" y1="66" x2="60" y2="30" stroke="#f5b544" stroke-width="2.5" stroke-linecap="round" transform="rotate(-90 60 66)"/>
-          <circle cx="60" cy="66" r="4.5" fill="#f5b544"/>
-          <text class="ld-num" x="60" y="92" text-anchor="middle" fill="#fff" font-size="18" font-weight="700" font-family="JetBrains Mono, monospace">0%</text>
-        </svg>
-      </div>
-      <div class="ld-stagetext">$ terraform apply · building…</div>
-      <p class="ld-hint">Hold <kbd>Space</kbd> or press &amp; hold to boost</p>
-    </div>
+    <p class="lw-status">booting portfolio…</p>
   </div>
   <script>
   (function () {
     var root = document.documentElement, el = document.getElementById('loader');
     if (!el || !root.classList.contains('loading')) { if (el) el.remove(); return; }
     var q = function (s) { return el.querySelector(s); };
-    var stage = q('.ld-stage'), car = q('.ld-car'), dashes = q('.ld-dashes'), num = q('.ld-num'), arc = q('.ld-arc'),
-        needle = q('.ld-needle'), flame = q('.ld-flame'), stageText = q('.ld-stagetext'), streakWrap = q('.ld-streaks');
-    var wheels = Array.prototype.slice.call(el.querySelectorAll('.ld-wheel'));
-    var signs = Array.prototype.map.call(el.querySelectorAll('.ld-sign'), function (s) { return { el: s, at: +s.getAttribute('data-at'), passed: false }; });
-    var TEXT = [[100, '✓ live on CloudFront'], [75, '$ aws s3 sync · deploying…'], [50, '$ securityhub scan · scanning…'], [25, '$ npm test · running tests…'], [0, '$ terraform apply · building…']];
-    var W = stage.clientWidth, carW = car.offsetWidth;
-    window.addEventListener('resize', function () { W = stage.clientWidth; carW = car.offsetWidth; });
+    var fill = q('.lw-fill'), pct = q('.lw-pct'), status = q('.lw-status'), look = q('.lw-look'), pupils = q('.lw-pupils'), scene = q('.lw-scene');
+    var ORDER = ['fonts', 'three', 'dom', 'scene'], rows = {}, done = {};
+    ORDER.forEach(function (n) { rows[n] = q('[data-step="' + n + '"]'); });
+    var paint = function () {
+      var activeSet = false;
+      ORDER.forEach(function (n) {
+        var d = !!done[n], a = !d && !activeSet;
+        if (a) activeSet = true;
+        rows[n].classList.toggle('done', d); rows[n].classList.toggle('active', a);
+      });
+    };
+    paint();
 
-    var streaks = [];
-    for (var n = 0; n < 7; n++) {
-      var s = document.createElement('i'); s.className = 'ld-streak'; s.style.top = (10 + n * 17) + 'px';
-      streakWrap.appendChild(s); streaks.push({ el: s, x: Math.random() * W, k: 1.3 + Math.random() * 1.5 });
-    }
-
-    // Real progress milestones. A gentle time-based creep keeps the car moving between them,
+    // Real progress milestones. A gentle time-based creep keeps things moving between them,
     // but 100% is only reached once the page has actually finished loading.
     var t0 = performance.now(), floor = 0, real = false;
-    var reach = function (v) { if (v > floor) floor = v; };
-    try { document.fonts.ready.then(function () { reach(30); }); } catch (e) {}
+    var step = function (names, v) { names.forEach(function (n) { done[n] = true; }); if (v > floor) floor = v; paint(); };
+    try { document.fonts.ready.then(function () { step(['fonts'], 30); }); } catch (e) {}
     try {
       new PerformanceObserver(function (list) {
-        list.getEntries().forEach(function (e) { if (e.name.indexOf('three.module') > -1) reach(60); });
+        list.getEntries().forEach(function (e) { if (e.name.indexOf('three.module') > -1) step(['three'], 60); });
       }).observe({ type: 'resource', buffered: true });
     } catch (e) {}
-    document.addEventListener('DOMContentLoaded', function () { reach(80); });
+    document.addEventListener('DOMContentLoaded', function () { step(['three', 'dom'], 80); }); // the 3D module runs before this fires
     var ready = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { real = true; }); }); };
     if (document.readyState === 'complete') ready(); else window.addEventListener('load', ready);
     setTimeout(function () { real = true; }, 8000); // never hold the visitor longer than this
 
-    // Boost: hold Space / → / pointer
-    var boost = false;
-    el.addEventListener('pointerdown', function (e) { if (!e.target.closest('.ld-skip')) boost = true; });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) { el.addEventListener(t, function () { boost = false; }); });
-    var onKey = function (e) {
-      if (e.key === 'Escape') return finish();
-      if (e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); boost = e.type === 'keydown'; }
+    // The avatar glances at your cursor when you move it, then goes back to its screen
+    var tx = 0, ty = 0, lastMove = -1e9;
+    var onMove = function (e) {
+      var r = scene.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.36);
+      var d = Math.sqrt(dx * dx + dy * dy) || 1, k = Math.min(d / 220, 1) * 2.2;
+      tx = dx / d * k; ty = dy / d * k; lastMove = performance.now();
     };
-    document.addEventListener('keydown', onKey); document.addEventListener('keyup', onKey);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    var onKey = function (e) { if (e.key === 'Escape') finish(); };
+    document.addEventListener('keydown', onKey);
     q('.ld-skip').addEventListener('click', function () { finish(); });
 
-    var shown = 0, b = 0, dist = 0, exitX = 0, exitV = 0, exiting = false, gone = false, last = t0, lastAria = -1, lastText = '';
+    var shown = 0, gx = 0, gy = 1.8, last = t0, lastPct = -1, waving = false, gone = false;
     function frame(now) {
       if (gone) return;
-      // Progress uses real elapsed time (so a slow frame rate can't stall it); motion uses a capped step.
-      var realDt = Math.min(0.5, (now - last) / 1000), dt = Math.min(0.05, realDt); last = now;
-      var elapsed = now - t0;
-      b += ((boost || exiting ? 1 : 0) - b) * Math.min(1, dt * 6);
-      var done = real && elapsed > 1100;
-      var target = done ? 100 : Math.min(95, Math.max(floor, 85 * (1 - Math.exp(-elapsed / 2200))));
-      shown += (target - shown) * Math.min(1, realDt * (done ? 4 : 2.5) * (1 + b * 2));
-      if (done && shown > 99.5) shown = 100;
+      var dt = Math.min(0.5, (now - last) / 1000); last = now;
+      var elapsed = now - t0, complete = real && elapsed > 1000;
+      var target = complete ? 100 : Math.min(95, Math.max(floor, 85 * (1 - Math.exp(-elapsed / 2200))));
+      shown += (target - shown) * Math.min(1, dt * (complete ? 4 : 2.5));
+      if (complete && shown > 99.5) shown = 100;
+      fill.style.transform = 'scaleX(' + (shown / 100).toFixed(4) + ')';
+      var p = Math.floor(shown);
+      if (p !== lastPct) { lastPct = p; pct.textContent = p + '%'; if (p % 10 === 0) el.setAttribute('aria-valuenow', p); }
 
-      var speed = 520 + b * 1100 + exitV;
-      dist += speed * dt;
-      dashes.style.transform = 'translate3d(' + (-(dist % 120)).toFixed(1) + 'px,0,0)';
-      var ang = (dist / (carW * 0.05) * 57.3) % 360; // wheel radius ≈ 5% of the car width
-      wheels.forEach(function (w) { w.setAttribute('transform', 'rotate(' + ang.toFixed(1) + ' ' + w.getAttribute('data-cx') + ' 56)'); });
+      // Gaze: reading the screen (looking down, scanning), at the cursor, or at you once done
+      var wx, wy;
+      if (waving) { wx = 0; wy = 0; }
+      else if (now - lastMove < 1400) { wx = tx; wy = ty; }
+      else { wx = Math.sin(now / 700) * 1.1; wy = 1.9; }
+      var k = Math.min(1, dt * 9);
+      gx += (wx - gx) * k; gy += (wy - gy) * k;
+      pupils.setAttribute('transform', 'translate(' + gx.toFixed(2) + ' ' + gy.toFixed(2) + ')');
+      look.setAttribute('transform', 'translate(' + (gx * 0.6).toFixed(2) + ' ' + (gy * 0.6).toFixed(2) + ') rotate(' + (gx * 3).toFixed(2) + ' 50 62)');
 
-      if (exiting) { exitV += 2400 * dt; exitX += exitV * dt; }
-      var carX = W * 0.18 + b * 34 + exitX, bob = Math.sin(now / 45) * 0.7 * (1 + b);
-      car.style.transform = 'translate3d(' + carX.toFixed(1) + 'px,' + bob.toFixed(2) + 'px,0) rotate(' + (-b * 1.2).toFixed(2) + 'deg)';
-      flame.style.opacity = b.toFixed(2);
-      flame.style.transform = 'scaleX(' + (0.55 + b * 0.6 + Math.random() * 0.3 * b).toFixed(2) + ')';
-      streakWrap.style.opacity = (0.2 + b * 0.8).toFixed(2);
-      streaks.forEach(function (s) {
-        s.x -= speed * s.k * dt;
-        if (s.x < -100) s.x = W + Math.random() * W * 0.4;
-        s.el.style.transform = 'translate3d(' + s.x.toFixed(1) + 'px,0,0)';
-      });
-
-      // Pipeline signs approach as progress climbs and turn green once passed
-      var spacing = W * 0.6 / 25;
-      signs.forEach(function (s) {
-        var x = W * 0.18 + carW * 0.62 + (s.at - shown) * spacing;
-        s.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
-        var p = shown >= s.at;
-        if (p !== s.passed) { s.passed = p; s.el.classList.toggle('passed', p); }
-      });
-
-      arc.style.strokeDashoffset = (100 - shown).toFixed(2);
-      needle.setAttribute('transform', 'rotate(' + (-90 + shown * 1.8).toFixed(1) + ' 60 66)');
-      var pct = Math.floor(shown);
-      num.textContent = pct + '%';
-      if (pct - lastAria >= 10 || pct === 100) { lastAria = pct; el.setAttribute('aria-valuenow', pct); }
-      for (var i = 0; i < TEXT.length; i++) if (pct >= TEXT[i][0]) { if (TEXT[i][1] !== lastText) { lastText = TEXT[i][1]; stageText.textContent = lastText; } break; }
-      el.classList.toggle('ld-boost', b > 0.5);
-
-      if (shown >= 100 && !exiting) { exiting = true; setTimeout(finish, 700); } // drive off, then reveal
+      if (shown >= 100 && !waving) {
+        waving = true;
+        step(ORDER, 100);
+        el.setAttribute('aria-valuenow', 100);
+        el.classList.add('lw-done');
+        status.textContent = 'deployed · welcome!';
+        setTimeout(finish, 1100);
+      }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
@@ -232,7 +258,7 @@
     var finished = false;
     function finish() {
       if (finished) return; finished = true;
-      document.removeEventListener('keydown', onKey); document.removeEventListener('keyup', onKey);
+      window.removeEventListener('pointermove', onMove); document.removeEventListener('keydown', onKey);
       try { sessionStorage.setItem('booted', '1'); } catch (e) {}
       el.classList.add('ld-out');
       root.classList.remove('loading');
