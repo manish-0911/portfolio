@@ -28,6 +28,13 @@ jobs:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
 
+      # CSS/JS are cached for a day, so give each deploy new asset URLs.
+      # Otherwise browsers pair fresh HTML with a stale stylesheet or script.
+      - name: Stamp asset URLs with the commit SHA
+        run: |
+          sed -i "s/?v=dev/?v=${GITHUB_SHA::8}/g" site/*.html
+          if grep -q '?v=dev' site/*.html; then echo "unstamped asset URL left" >&2; exit 1; fi
+
       - name: Upload HTML (short cache)
         run: |
           aws s3 sync site/ "s3://${{ vars.S3_BUCKET }}" --delete \
