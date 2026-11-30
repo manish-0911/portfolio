@@ -10,12 +10,19 @@
 #        `acm_validation_records` output lists the CNAMEs to add at your DNS provider.
 #        CloudFront keeps serving on its default *.cloudfront.net certificate meanwhile.
 #     2. Once ACM shows the certificate as "Issued", set certificate_validated = true and apply.
-#        CloudFront gets the alias and the certificate. Then point domain_name at
-#        `cloudfront_domain` with a CNAME at your DNS provider.
+#        CloudFront gets the aliases and the certificate. Then create the CNAMEs listed in the
+#        `dns_records` output (domain_name and every redirect_domains entry -> CloudFront).
+#
+# redirect_domains are served by the same distribution and 301 to domain_name (cloudfront.tf).
 
 locals {
   use_route53 = local.use_domain && var.route53_zone_name != ""
   attach_cert = local.use_domain && (local.use_route53 || var.certificate_validated)
+
+  # Every hostname CloudFront answers on: the canonical one first, then those that redirect to it.
+  redirect_domains = local.use_domain ? var.redirect_domains : []
+  served_domains   = local.use_domain ? concat([var.domain_name], local.redirect_domains) : []
+  cert_names       = concat([coalesce(var.certificate_domain, var.domain_name)], var.certificate_sans)
 }
 
 resource "aws_acm_certificate" "site" {
@@ -29,11 +36,13 @@ resource "aws_acm_certificate" "site" {
     create_before_destroy = true
 
     precondition {
-      condition = anytrue([
-        for n in concat([coalesce(var.certificate_domain, var.domain_name)], var.certificate_sans) :
-        n == var.domain_name || (startswith(n, "*.") && trimprefix(var.domain_name, regex("^[^.]+", var.domain_name)) == trimprefix(n, "*"))
+      condition = alltrue([
+        for d in local.served_domains : anytrue([
+          for n in local.cert_names :
+          n == d || (startswith(n, "*.") && trimprefix(d, regex("^[^.]+", d)) == trimprefix(n, "*"))
+        ])
       ])
-      error_message = "The certificate doesn't cover domain_name. A wildcard matches exactly one label: *.example.com covers a.example.com, not a.b.example.com."
+      error_message = "The certificate doesn't cover domain_name and every redirect_domains entry. A wildcard matches exactly one label: *.example.com covers a.example.com, not a.b.example.com."
     }
   }
 }
@@ -63,11 +72,13 @@ resource "aws_route53_record" "cert_validation" {
 }
 
 resource "aws_route53_record" "site" {
-  for_each = local.use_route53 ? toset(["A", "AAAA"]) : toset([])
+  for_each = local.use_route53 ? {
+    for p in setproduct(local.served_domains, ["A", "AAAA"]) : "${p[0]} ${p[1]}" => { name = p[0], type = p[1] }
+  } : {}
 
   zone_id = data.aws_route53_zone.site[0].zone_id
-  name    = var.domain_name
-  type    = each.key
+  name    = each.value.name
+  type    = each.value.type
 
   alias {
     name                   = aws_cloudfront_distribution.site.domain_name

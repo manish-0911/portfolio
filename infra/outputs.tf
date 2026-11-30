@@ -24,8 +24,15 @@ output "aws_region" {
 }
 
 output "cloudfront_domain" {
-  description = "CNAME target for domain_name at your DNS provider (external DNS only)."
+  description = "CNAME target for domain_name and redirect_domains at your DNS provider (external DNS only)."
   value       = aws_cloudfront_distribution.site.domain_name
+}
+
+output "dns_records" {
+  description = "CNAMEs to create at your DNS provider (external DNS only): every served hostname -> CloudFront."
+  value = local.use_domain && !local.use_route53 ? [
+    for d in local.served_domains : { name = d, type = "CNAME", value = aws_cloudfront_distribution.site.domain_name }
+  ] : []
 }
 
 output "acm_certificate_status" {

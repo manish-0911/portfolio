@@ -21,6 +21,44 @@ resource "aws_cloudfront_origin_access_control" "site" {
   signing_protocol                  = "sigv4"
 }
 
+# Sends every hostname except domain_name to https://domain_name with a 301, keeping the path and
+# query string. One canonical address keeps search results, link previews and GoatCounter on one site.
+# Created only once the certificate (and so the extra aliases) is attached.
+resource "aws_cloudfront_function" "redirect_to_primary" {
+  count   = local.attach_cert && length(local.redirect_domains) > 0 ? 1 : 0
+  name    = "${var.project_name}-redirect-to-primary"
+  runtime = "cloudfront-js-2.0"
+  comment = "301 from redirect_domains to ${var.domain_name}"
+  publish = true
+  code    = <<-EOT
+    var PRIMARY = ${jsonencode(var.domain_name)};
+
+    function handler(event) {
+      var request = event.request;
+      var host = (request.headers.host && request.headers.host.value || '').toLowerCase();
+      if (host === PRIMARY) return request;
+
+      var parts = [];
+      var qs = request.querystring;
+      for (var key in qs) {
+        var values = qs[key].multiValue ? qs[key].multiValue : [qs[key]];
+        for (var i = 0; i < values.length; i++) {
+          parts.push(values[i].value === '' ? key : key + '=' + values[i].value);
+        }
+      }
+
+      return {
+        statusCode: 301,
+        statusDescription: 'Moved Permanently',
+        headers: {
+          location: { value: 'https://' + PRIMARY + request.uri + (parts.length ? '?' + parts.join('&') : '') },
+          'cache-control': { value: 'max-age=3600' }
+        }
+      };
+    }
+  EOT
+}
+
 resource "aws_cloudfront_distribution" "site" {
   enabled             = true
   is_ipv6_enabled     = true
@@ -28,7 +66,7 @@ resource "aws_cloudfront_distribution" "site" {
   comment             = "${var.project_name} static site + API"
   default_root_object = "index.html"
   price_class         = "PriceClass_200" # includes India edge locations
-  aliases             = local.attach_cert ? [var.domain_name] : []
+  aliases             = local.attach_cert ? local.served_domains : []
 
   # Origin 1: static files in S3
   origin {
@@ -58,6 +96,14 @@ resource "aws_cloudfront_distribution" "site" {
     compress                   = true
     cache_policy_id            = local.cache_policy_optimized
     response_headers_policy_id = local.response_headers_security
+
+    dynamic "function_association" {
+      for_each = aws_cloudfront_function.redirect_to_primary
+      content {
+        event_type   = "viewer-request"
+        function_arn = function_association.value.arn
+      }
+    }
   }
 
   ordered_cache_behavior {

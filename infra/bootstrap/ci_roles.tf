@@ -36,6 +36,7 @@ locals {
     ]
     distributions = "arn:aws:cloudfront::${local.account_id}:distribution/*"
     oacs          = "arn:aws:cloudfront::${local.account_id}:origin-access-control/*"
+    functions     = "arn:aws:cloudfront::${local.account_id}:function/${local.p}-*"
     certificates  = "arn:aws:acm:us-east-1:${local.account_id}:certificate/*"
   }
 }
@@ -125,6 +126,11 @@ data "aws_iam_policy_document" "plan" {
     actions   = ["apigateway:GET"]
     resources = local.arn.http_apis
   }
+  statement {
+    sid       = "ProjectCloudFrontFunctions"
+    actions   = ["cloudfront:DescribeFunction", "cloudfront:GetFunction"]
+    resources = [local.arn.functions]
+  }
   # These reads can't be narrowed by name. They return configuration, not data or code.
   statement {
     sid = "UnscopedConfigReads"
@@ -186,11 +192,16 @@ data "aws_iam_policy_document" "apply" {
     resources = local.arn.http_apis
   }
 
-  # --- CloudFront: distributions and OAC only (no functions, key groups, KeyValueStore, etc.) ---
+  # --- CloudFront: distributions, OAC and this project's functions (no key groups, KeyValueStore, etc.) ---
   statement {
     sid       = "CloudFrontDistributionsAndOAC"
     actions   = ["cloudfront:*Distribution*", "cloudfront:*OriginAccessControl*", "cloudfront:TagResource", "cloudfront:UntagResource", "cloudfront:ListTagsForResource"]
     resources = [local.arn.distributions, local.arn.oacs]
+  }
+  statement {
+    sid       = "ProjectCloudFrontFunctions" # Create/Update/Publish/Describe/Get/Test/DeleteFunction
+    actions   = ["cloudfront:*Function"]
+    resources = [local.arn.functions]
   }
   statement {
     sid       = "UnscopedListsAndDescribes"

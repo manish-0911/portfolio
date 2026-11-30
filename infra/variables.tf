@@ -45,6 +45,21 @@ variable "domain_name" {
   default     = "portfolio.manish.devops.living"
 }
 
+variable "redirect_domains" {
+  description = <<-EOT
+    Extra hostnames that 301-redirect to domain_name (path and query string kept), so the site
+    and its analytics live on one canonical address. Each must be covered by the certificate,
+    and with external DNS each needs a CNAME to `cloudfront_domain` (see the `dns_records` output).
+  EOT
+  type        = list(string)
+  default     = ["manish.devops.living"]
+
+  validation {
+    condition     = !contains(var.redirect_domains, var.domain_name)
+    error_message = "redirect_domains must not include domain_name itself, or it would redirect to itself."
+  }
+}
+
 variable "certificate_domain" {
   description = "Primary name on the ACM certificate. Empty means domain_name."
   type        = string
