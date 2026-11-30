@@ -199,8 +199,9 @@ data "aws_iam_policy_document" "apply" {
     resources = [local.arn.distributions, local.arn.oacs]
   }
   statement {
-    sid       = "ProjectCloudFrontFunctions" # Create/Update/Publish/Describe/Get/Test/DeleteFunction
-    actions   = ["cloudfront:*Function"]
+    sid = "ProjectCloudFrontFunctions" # Create/Update/Publish/Describe/Get/Test/DeleteFunction
+    # Tagging too: CreateFunction with the provider's default_tags needs TagResource on the function.
+    actions   = ["cloudfront:*Function", "cloudfront:TagResource", "cloudfront:UntagResource", "cloudfront:ListTagsForResource"]
     resources = [local.arn.functions]
   }
   statement {
