@@ -399,6 +399,17 @@ p { margin: 0 0 1em; }
 .flow.dash { stroke-dasharray: 5 4; }
 .flow.thin { stroke-width: 1.1; stroke: var(--faint); }
 .ah { fill: var(--muted); }
+/* Tool icons inside diagram nodes. AWS services use the official AWS Architecture Icons
+   (assets/aws-icons, unmodified); other tools use matching square tiles with a white glyph. */
+.icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.node use { color: #545b64; }
+.node.ops use { color: #047857; }
+.node.sec use { color: #c62828; }
+.bar-icon.tf { color: #7b42bc; }
+.it { fill: currentColor; stroke: none; }
+.ig { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ig.f, .ig .fillg, .ig .dot { fill: #fff; stroke: none; }
+.ig .fillg { stroke: #fff; }
 
 /* Cards */
 .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
