@@ -480,6 +480,19 @@
         client names, account details and other sensitive specifics are left out on purpose.
       </p>
 
+      <svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+        <symbol id="i-user" viewBox="0 0 24 24"><rect class="it" width="24" height="24"/><g class="ig"><circle cx="12" cy="9" r="3.2"/><path d="M5.8 19c.6-3.3 3.1-5.2 6.2-5.2s5.6 1.9 6.2 5.2"/></g></symbol>
+        <symbol id="i-laptop" viewBox="0 0 24 24"><rect class="it" width="24" height="24"/><g class="ig"><rect x="6" y="6.5" width="12" height="8.5" rx="1"/><path d="M4 18h16"/><path d="M10.5 9.5 9 10.8l1.5 1.3M13.5 9.5l1.5 1.3-1.5 1.3"/></g></symbol>
+        <symbol id="i-github" viewBox="0 0 24 24"><rect class="it" width="24" height="24"/><g class="ig f"><path d="M12 4.2a7.8 7.8 0 0 0-2.5 15.2c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.6-1-2.6-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.9 2.3.7.1-.5.3-.9.5-1.1-1.7-.2-3.5-.9-3.5-3.9 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.5.8 1.3.8 2.1 0 3-1.8 3.7-3.5 3.9.3.2.5.7.5 1.4V19c0 .2.1.5.6.4A7.8 7.8 0 0 0 12 4.2Z"/></g></symbol>
+        <symbol id="i-actions" viewBox="0 0 24 24"><rect class="it" width="24" height="24"/><g class="ig"><circle cx="12" cy="12" r="6.8"/><path d="m10.3 9.2 4.4 2.8-4.4 2.8z" class="fillg"/></g></symbol>
+        <symbol id="i-git" viewBox="0 0 24 24"><rect class="it" width="24" height="24"/><g class="ig"><circle cx="8" cy="6.8" r="1.8"/><circle cx="8" cy="17.2" r="1.8"/><circle cx="16" cy="9.5" r="1.8"/><path d="M8 8.6v6.8M16 11.3c0 3-3.5 2.6-6.6 4.6"/></g></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><rect class="it" width="24" height="24"/><g class="ig"><path d="M7.2 4.8h6.8l3.6 3.6v10.8H7.2z"/><path d="M13.8 4.8v3.8h3.8"/><path d="m11 12.2-1.7 1.6 1.7 1.6M14 12.2l1.7 1.6-1.7 1.6"/></g></symbol>
+        <symbol id="i-gear" viewBox="0 0 24 24"><rect class="it" width="24" height="24"/><g class="ig"><circle cx="12" cy="12" r="2.6"/><path d="M12 4.8v2.1M12 17.1v2.1M4.8 12h2.1M17.1 12h2.1M6.9 6.9l1.5 1.5M15.6 15.6l1.5 1.5M6.9 17.1l1.5-1.5M15.6 8.4l1.5-1.5"/></g></symbol>
+        <symbol id="i-ticket" viewBox="0 0 24 24"><rect class="it" width="24" height="24"/><g class="ig"><path d="M5 8a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v2.2a1.8 1.8 0 0 0 0 3.6V16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-2.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M14.5 7.5v1.6M14.5 11.2v1.6M14.5 14.9v1.6"/></g></symbol>
+        <symbol id="i-wrench" viewBox="0 0 24 24"><rect class="it" width="24" height="24"/><g class="ig"><path d="M14.8 5.2a4 4 0 0 0-4.6 5.4L5.4 15.4a1.6 1.6 0 0 0 2.2 2.3l4.8-4.8a4 4 0 0 0 5.4-4.6l-2.4 2.4-2.2-.6-.6-2.2z"/></g></symbol>
+        <symbol id="i-terraform" viewBox="0 0 24 24"><rect class="it" width="24" height="24"/><g class="ig f"><path d="M9.4 6.4 13.6 8.8v4.9L9.4 11.3zM14.6 8.8l4.2-2.4v4.9l-4.2 2.4zM4.4 3.6l4.2 2.4V11L4.4 8.5zM9.4 12.4l4.2 2.4v4.9l-4.2-2.4z"/></g></symbol>
+      </svg>
+
       <!-- ---------- CASE 1: SOC 2 ---------- -->
       <article class="case reveal" id="soc2" data-num="01">
         <div class="case-head">
@@ -525,12 +538,12 @@
           <div class="diagram-scroll">
             <svg viewBox="0 0 1000 240" role="img" aria-label="Amazon Inspector and code scanning feed Security Hub; automated ticketing de-duplicates and assigns by severity to team tickets; teams fix and redeploy; continuous re-scan confirms the fix.">
               <defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
-              <g class="node sec"><rect x="20" y="40" width="170" height="52" rx="10"/><text class="n-name" x="105" y="62">Amazon Inspector</text><text class="n-sub" x="105" y="79">EC2 · ECR · Lambda scans</text></g>
-              <g class="node sec"><rect x="20" y="130" width="170" height="52" rx="10"/><text class="n-name" x="105" y="152">Code scanning</text><text class="n-sub" x="105" y="169">dependency &amp; code vulns</text></g>
-              <g class="node sec"><rect x="230" y="85" width="150" height="52" rx="10"/><text class="n-name" x="305" y="107">Security Hub</text><text class="n-sub" x="305" y="124">central findings</text></g>
-              <g class="node ops"><rect x="420" y="85" width="180" height="52" rx="10"/><text class="n-name" x="510" y="107">Automated ticketing</text><text class="n-sub" x="510" y="124">dedupe · severity · owner</text></g>
-              <g class="node net"><rect x="640" y="85" width="150" height="52" rx="10"/><text class="n-name" x="715" y="107">Team tickets</text><text class="n-sub" x="715" y="124">tracked to closure</text></g>
-              <g class="node compute"><rect x="830" y="85" width="150" height="52" rx="10"/><text class="n-name" x="905" y="107">Fix &amp; redeploy</text><text class="n-sub" x="905" y="124">patch · rebuild</text></g>
+              <g class="node sec"><rect x="20" y="40" width="170" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-Inspector_48.svg" x="29" y="55" width="22" height="22"/><text class="n-name" x="120" y="62">Amazon Inspector</text><text class="n-sub" x="120" y="79">EC2 · ECR · Lambda</text></g>
+              <g class="node sec"><rect x="20" y="130" width="170" height="52" rx="10"/><use href="#i-code" x="29" y="145" width="22" height="22"/><text class="n-name" x="120" y="152">Code scanning</text><text class="n-sub" x="120" y="169">deps &amp; code vulns</text></g>
+              <g class="node sec"><rect x="230" y="85" width="150" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_AWS-Security-Hub_48.svg" x="239" y="100" width="22" height="22"/><text class="n-name" x="320" y="107">Security Hub</text><text class="n-sub" x="320" y="124">central findings</text></g>
+              <g class="node ops"><rect x="420" y="85" width="180" height="52" rx="10"/><use href="#i-gear" x="429" y="100" width="22" height="22"/><text class="n-name" x="525" y="107">Automated ticketing</text><text class="n-sub" x="525" y="124">dedupe · severity · owner</text></g>
+              <g class="node net"><rect x="640" y="85" width="150" height="52" rx="10"/><use href="#i-ticket" x="649" y="100" width="22" height="22"/><text class="n-name" x="730" y="107">Team tickets</text><text class="n-sub" x="730" y="124">tracked to closure</text></g>
+              <g class="node compute"><rect x="830" y="85" width="150" height="52" rx="10"/><use href="#i-wrench" x="839" y="100" width="22" height="22"/><text class="n-name" x="920" y="107">Fix &amp; redeploy</text><text class="n-sub" x="920" y="124">patch · rebuild</text></g>
               <path class="flow" d="M190,66 C212,66 208,111 228,111" marker-end="url(#ah1)"/>
               <path class="flow" d="M190,156 C212,156 208,111 228,111" marker-end="url(#ah1)"/>
               <path class="flow" d="M380,111 H418" marker-end="url(#ah1)"/>
@@ -574,24 +587,24 @@
             <svg viewBox="0 0 1000 420" role="img" aria-label="CI/CD: source repo to CodePipeline to CodeBuild, deploying to S3 and Lambda. Request path: users to Route 53 to CloudFront with ACM and WAF, which serves S3 static frontend and routes to API Gateway, then Lambda, which uses RDS and SQS. CloudWatch collects logs, metrics and X-Ray traces.">
               <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
               <rect class="lane" x="20" y="12" width="960" height="84" rx="12"/><text class="lane-label" x="36" y="34">CI/CD</text>
-              <g class="node ops"><rect x="120" y="30" width="140" height="52" rx="10"/><text class="n-name" x="190" y="52">Source repo</text><text class="n-sub" x="190" y="69">code commits</text></g>
-              <g class="node ops"><rect x="310" y="30" width="140" height="52" rx="10"/><text class="n-name" x="380" y="52">CodePipeline</text><text class="n-sub" x="380" y="69">orchestration</text></g>
-              <g class="node ops"><rect x="500" y="30" width="140" height="52" rx="10"/><text class="n-name" x="570" y="52">CodeBuild</text><text class="n-sub" x="570" y="69">build · test · package</text></g>
+              <g class="node ops"><rect x="120" y="30" width="140" height="52" rx="10"/><use href="#i-git" x="129" y="45" width="22" height="22"/><text class="n-name" x="205" y="52">Source repo</text><text class="n-sub" x="205" y="69">code commits</text></g>
+              <g class="node ops"><rect x="310" y="30" width="140" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_AWS-CodePipeline_48.svg" x="319" y="45" width="22" height="22"/><text class="n-name" x="395" y="52">CodePipeline</text><text class="n-sub" x="395" y="69">orchestration</text></g>
+              <g class="node ops"><rect x="500" y="30" width="140" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_AWS-CodeBuild_48.svg" x="509" y="45" width="22" height="22"/><text class="n-name" x="585" y="52">CodeBuild</text><text class="n-sub" x="585" y="69">build &amp; package</text></g>
               <path class="flow" d="M260,56 H308" marker-end="url(#ah2)"/>
               <path class="flow" d="M450,56 H498" marker-end="url(#ah2)"/>
               <path class="flow dash" d="M545,82 V138" marker-end="url(#ah2)"/>
               <path class="flow dash" d="M640,56 H710 V260" marker-end="url(#ah2)"/>
               <text class="n-sub start" x="650" y="48">deploy</text>
 
-              <g class="node"><rect x="20" y="200" width="100" height="52" rx="10"/><text class="n-name" x="70" y="222">Users</text><text class="n-sub" x="70" y="239">browser</text></g>
-              <g class="node net"><rect x="150" y="200" width="110" height="52" rx="10"/><text class="n-name" x="205" y="222">Route 53</text><text class="n-sub" x="205" y="239">DNS</text></g>
-              <g class="node net"><rect x="290" y="180" width="150" height="92" rx="10"/><text class="n-name" x="365" y="206">CloudFront</text><text class="n-sub" x="365" y="223">CDN · ACM TLS</text>
+              <g class="node"><rect x="20" y="200" width="100" height="52" rx="10"/><use href="#i-user" x="29" y="215" width="22" height="22"/><text class="n-name" x="85" y="222">Users</text><text class="n-sub" x="85" y="239">browser</text></g>
+              <g class="node net"><rect x="150" y="200" width="110" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-Route-53_48.svg" x="159" y="215" width="22" height="22"/><text class="n-name" x="220" y="222">Route 53</text><text class="n-sub" x="220" y="239">DNS</text></g>
+              <g class="node net"><rect x="290" y="180" width="150" height="92" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-CloudFront_48.svg" x="299" y="199" width="22" height="22"/><text class="n-name" x="380" y="206">CloudFront</text><text class="n-sub" x="380" y="223">CDN · ACM TLS</text>
                 <rect class="chip-sec" x="305" y="235" width="120" height="24" rx="6"/><text class="n-chip" x="365" y="251">AWS WAF</text></g>
-              <g class="node data"><rect x="480" y="140" width="130" height="52" rx="10"/><text class="n-name" x="545" y="162">Amazon S3</text><text class="n-sub" x="545" y="179">static frontend</text></g>
-              <g class="node net"><rect x="480" y="262" width="130" height="52" rx="10"/><text class="n-name" x="545" y="284">API Gateway</text><text class="n-sub" x="545" y="301">REST API</text></g>
-              <g class="node compute"><rect x="650" y="262" width="120" height="52" rx="10"/><text class="n-name" x="710" y="284">Lambda</text><text class="n-sub" x="710" y="301">business logic</text></g>
-              <g class="node data"><rect x="820" y="200" width="160" height="52" rx="10"/><text class="n-name" x="900" y="222">Amazon RDS</text><text class="n-sub" x="900" y="239">private subnet</text></g>
-              <g class="node data"><rect x="820" y="290" width="160" height="52" rx="10"/><text class="n-name" x="900" y="312">Amazon SQS</text><text class="n-sub" x="900" y="329">async processing</text></g>
+              <g class="node data"><rect x="480" y="140" width="130" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-Simple-Storage-Service_48.svg" x="489" y="155" width="22" height="22"/><text class="n-name" x="560" y="162">Amazon S3</text><text class="n-sub" x="560" y="179">static frontend</text></g>
+              <g class="node net"><rect x="480" y="262" width="130" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-API-Gateway_48.svg" x="489" y="277" width="22" height="22"/><text class="n-name" x="560" y="284">API Gateway</text><text class="n-sub" x="560" y="301">REST API</text></g>
+              <g class="node compute"><rect x="650" y="262" width="120" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_AWS-Lambda_48.svg" x="659" y="277" width="22" height="22"/><text class="n-name" x="725" y="284">Lambda</text><text class="n-sub" x="725" y="301">business logic</text></g>
+              <g class="node data"><rect x="820" y="200" width="160" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-RDS_48.svg" x="829" y="215" width="22" height="22"/><text class="n-name" x="915" y="222">Amazon RDS</text><text class="n-sub" x="915" y="239">private subnet</text></g>
+              <g class="node data"><rect x="820" y="290" width="160" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-Simple-Queue-Service_48.svg" x="829" y="305" width="22" height="22"/><text class="n-name" x="915" y="312">Amazon SQS</text><text class="n-sub" x="915" y="329">async processing</text></g>
               <path class="flow" d="M120,226 H148" marker-end="url(#ah2)"/>
               <path class="flow" d="M260,226 H288" marker-end="url(#ah2)"/>
               <path class="flow" d="M440,212 C462,212 458,166 478,166" marker-end="url(#ah2)"/>
@@ -601,7 +614,7 @@
               <path class="flow" d="M770,296 C796,296 794,316 818,316" marker-end="url(#ah2)"/>
 
               <rect class="obs" x="20" y="364" width="960" height="42" rx="10"/>
-              <text class="n-name" x="500" y="390">Amazon CloudWatch · logs · metrics · X-Ray traces</text>
+              <image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-CloudWatch_48.svg" x="36" y="374" width="22" height="22"/><text class="n-name" x="500" y="390">Amazon CloudWatch · logs · metrics · X-Ray traces</text>
               <path class="flow dash thin" d="M545,314 V362"/>
               <path class="flow dash thin" d="M710,314 V362"/>
               <path class="flow dash thin" d="M900,342 V362"/>
@@ -641,9 +654,9 @@
             <svg viewBox="0 0 1000 420" role="img" aria-label="CI/CD: GitHub repo to GitHub Actions to Amazon ECR, deploying to ECS services. Request path: users to Route 53 to an Application Load Balancer with ACM in a public subnet, to a frontend ECS Fargate service in private subnets, which calls internal-only backend services. CloudWatch Logs collects container logs.">
               <defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
               <rect class="lane" x="20" y="12" width="960" height="84" rx="12"/><text class="lane-label" x="36" y="34">CI/CD</text>
-              <g class="node ops"><rect x="120" y="30" width="140" height="52" rx="10"/><text class="n-name" x="190" y="52">GitHub</text><text class="n-sub" x="190" y="69">source &amp; PRs</text></g>
-              <g class="node ops"><rect x="310" y="30" width="140" height="52" rx="10"/><text class="n-name" x="380" y="52">GitHub Actions</text><text class="n-sub" x="380" y="69">build · test · push</text></g>
-              <g class="node data"><rect x="500" y="30" width="140" height="52" rx="10"/><text class="n-name" x="570" y="52">Amazon ECR</text><text class="n-sub" x="570" y="69">container images</text></g>
+              <g class="node ops"><rect x="120" y="30" width="140" height="52" rx="10"/><use href="#i-github" x="129" y="45" width="22" height="22"/><text class="n-name" x="205" y="52">GitHub</text><text class="n-sub" x="205" y="69">source &amp; PRs</text></g>
+              <g class="node ops"><rect x="310" y="30" width="140" height="52" rx="10"/><use href="#i-actions" x="319" y="45" width="22" height="22"/><text class="n-name" x="395" y="52">GitHub Actions</text><text class="n-sub" x="395" y="69">build · test · push</text></g>
+              <g class="node data"><rect x="500" y="30" width="140" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-Elastic-Container-Registry_48.svg" x="509" y="45" width="22" height="22"/><text class="n-name" x="585" y="52">Amazon ECR</text><text class="n-sub" x="585" y="69">container images</text></g>
               <path class="flow" d="M260,56 H308" marker-end="url(#ah3)"/>
               <path class="flow" d="M450,56 H498" marker-end="url(#ah3)"/>
               <path class="flow dash" d="M625,82 V198" marker-end="url(#ah3)"/>
@@ -654,20 +667,20 @@
               <rect class="subnet" x="296" y="144" width="180" height="184" rx="10"/><text class="lane-label" x="308" y="164">Public subnet</text>
               <rect class="subnet" x="496" y="144" width="468" height="184" rx="10"/><text class="lane-label" x="508" y="164">Private subnets</text>
 
-              <g class="node"><rect x="20" y="200" width="100" height="52" rx="10"/><text class="n-name" x="70" y="222">Users</text><text class="n-sub" x="70" y="239">browser</text></g>
-              <g class="node net"><rect x="150" y="200" width="110" height="52" rx="10"/><text class="n-name" x="205" y="222">Route 53</text><text class="n-sub" x="205" y="239">DNS</text></g>
-              <g class="node net"><rect x="316" y="200" width="140" height="52" rx="10"/><text class="n-name" x="386" y="222">ALB</text><text class="n-sub" x="386" y="239">ACM · host/path rules</text></g>
-              <g class="node compute"><rect x="540" y="200" width="170" height="52" rx="10"/><text class="n-name" x="625" y="222">Frontend service</text><text class="n-sub" x="625" y="239">ECS Fargate tasks</text></g>
-              <g class="node compute"><rect x="780" y="200" width="160" height="52" rx="10"/><text class="n-name" x="860" y="222">Backend services</text><text class="n-sub" x="860" y="239">no internet access</text></g>
+              <g class="node"><rect x="20" y="200" width="100" height="52" rx="10"/><use href="#i-user" x="29" y="215" width="22" height="22"/><text class="n-name" x="85" y="222">Users</text><text class="n-sub" x="85" y="239">browser</text></g>
+              <g class="node net"><rect x="150" y="200" width="110" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-Route-53_48.svg" x="159" y="215" width="22" height="22"/><text class="n-name" x="220" y="222">Route 53</text><text class="n-sub" x="220" y="239">DNS</text></g>
+              <g class="node net"><rect x="304" y="200" width="164" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Elastic-Load-Balancing_48.svg" x="313" y="215" width="22" height="22"/><text class="n-name" x="401" y="222">ALB</text><text class="n-sub" x="401" y="239">ACM · host/path rules</text></g>
+              <g class="node compute"><rect x="540" y="200" width="170" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-Elastic-Container-Service_48.svg" x="549" y="215" width="22" height="22"/><text class="n-name" x="640" y="222">Frontend service</text><text class="n-sub" x="640" y="239">ECS Fargate tasks</text></g>
+              <g class="node compute"><rect x="780" y="200" width="160" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-Elastic-Container-Service_48.svg" x="789" y="215" width="22" height="22"/><text class="n-name" x="875" y="222">Backend services</text><text class="n-sub" x="875" y="239">no internet access</text></g>
               <path class="flow" d="M120,226 H148" marker-end="url(#ah3)"/>
-              <path class="flow" d="M260,226 H314" marker-end="url(#ah3)"/>
-              <path class="flow" d="M456,226 H538" marker-end="url(#ah3)"/>
+              <path class="flow" d="M260,226 H302" marker-end="url(#ah3)"/>
+              <path class="flow" d="M468,226 H538" marker-end="url(#ah3)"/>
               <path class="flow" d="M710,226 H778" marker-end="url(#ah3)"/>
               <text class="n-sub" x="744" y="216">internal</text>
               <text class="n-sub" x="744" y="296">Fargate Auto Scaling · multi-AZ</text>
 
               <rect class="obs" x="20" y="364" width="960" height="42" rx="10"/>
-              <text class="n-name" x="500" y="390">Amazon CloudWatch Logs · container logs &amp; metrics</text>
+              <image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-CloudWatch_48.svg" x="36" y="374" width="22" height="22"/><text class="n-name" x="500" y="390">Amazon CloudWatch Logs · container logs &amp; metrics</text>
               <path class="flow dash thin" d="M625,252 V362"/>
               <path class="flow dash thin" d="M860,252 V362"/>
             </svg>
@@ -689,12 +702,12 @@
           <div class="diagram-scroll">
             <svg viewBox="0 0 1000 240" role="img" aria-label="Developer pushes to GitHub, which triggers Amplify CI/CD, which deploys to Amplify Hosting. Users reach Amplify Hosting through a Route 53 custom domain with ACM TLS.">
               <defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
-              <g class="node"><rect x="20" y="30" width="110" height="52" rx="10"/><text class="n-name" x="75" y="52">Developer</text><text class="n-sub" x="75" y="69">git push</text></g>
-              <g class="node ops"><rect x="180" y="30" width="150" height="52" rx="10"/><text class="n-name" x="255" y="52">GitHub</text><text class="n-sub" x="255" y="69">source &amp; PRs</text></g>
-              <g class="node compute"><rect x="400" y="30" width="180" height="52" rx="10"/><text class="n-name" x="490" y="52">Amplify CI/CD</text><text class="n-sub" x="490" y="69">build · branch previews</text></g>
-              <g class="node"><rect x="20" y="160" width="110" height="52" rx="10"/><text class="n-name" x="75" y="182">Users</text><text class="n-sub" x="75" y="199">browser</text></g>
-              <g class="node net"><rect x="180" y="160" width="150" height="52" rx="10"/><text class="n-name" x="255" y="182">Route 53</text><text class="n-sub" x="255" y="199">custom domain</text></g>
-              <g class="node compute"><rect x="400" y="160" width="180" height="52" rx="10"/><text class="n-name" x="490" y="182">Amplify Hosting</text><text class="n-sub" x="490" y="199">managed CDN · ACM TLS</text></g>
+              <g class="node"><rect x="20" y="30" width="110" height="52" rx="10"/><use href="#i-laptop" x="29" y="45" width="22" height="22"/><text class="n-name" x="90" y="52">Developer</text><text class="n-sub" x="90" y="69">git push</text></g>
+              <g class="node ops"><rect x="180" y="30" width="150" height="52" rx="10"/><use href="#i-github" x="189" y="45" width="22" height="22"/><text class="n-name" x="270" y="52">GitHub</text><text class="n-sub" x="270" y="69">source &amp; PRs</text></g>
+              <g class="node compute"><rect x="400" y="30" width="180" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_AWS-Amplify_48.svg" x="409" y="45" width="22" height="22"/><text class="n-name" x="505" y="52">Amplify CI/CD</text><text class="n-sub" x="505" y="69">build · branch previews</text></g>
+              <g class="node"><rect x="20" y="160" width="110" height="52" rx="10"/><use href="#i-user" x="29" y="175" width="22" height="22"/><text class="n-name" x="90" y="182">Users</text><text class="n-sub" x="90" y="199">browser</text></g>
+              <g class="node net"><rect x="180" y="160" width="150" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-Route-53_48.svg" x="189" y="175" width="22" height="22"/><text class="n-name" x="270" y="182">Route 53</text><text class="n-sub" x="270" y="199">custom domain</text></g>
+              <g class="node compute"><rect x="400" y="160" width="180" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_AWS-Amplify_48.svg" x="409" y="175" width="22" height="22"/><text class="n-name" x="505" y="182">Amplify Hosting</text><text class="n-sub" x="505" y="199">managed CDN · ACM TLS</text></g>
               <path class="flow" d="M130,56 H178" marker-end="url(#ah4)"/>
               <path class="flow" d="M330,56 H398" marker-end="url(#ah4)"/>
               <path class="flow dash" d="M490,82 V158" marker-end="url(#ah4)"/>
@@ -744,9 +757,9 @@
             <svg viewBox="0 0 1000 420" role="img" aria-label="CI/CD: GitHub to GitHub Actions, which assumes an IAM deploy role via OIDC, syncs files to S3 and invalidates CloudFront. Request path: users to optional Route 53 to CloudFront, which serves static files from a private S3 bucket and routes /api to API Gateway, Lambda and DynamoDB. Everything is defined in Terraform with an AWS Budgets alert.">
               <defs><marker id="ah5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
               <rect class="lane" x="20" y="12" width="960" height="84" rx="12"/><text class="lane-label" x="36" y="34">CI/CD</text>
-              <g class="node ops"><rect x="120" y="30" width="140" height="52" rx="10"/><text class="n-name" x="190" y="52">GitHub</text><text class="n-sub" x="190" y="69">push to main</text></g>
-              <g class="node ops"><rect x="310" y="30" width="160" height="52" rx="10"/><text class="n-name" x="390" y="52">GitHub Actions</text><text class="n-sub" x="390" y="69">OIDC · no stored keys</text></g>
-              <g class="node sec"><rect x="520" y="30" width="160" height="52" rx="10"/><text class="n-name" x="600" y="52">IAM deploy role</text><text class="n-sub" x="600" y="69">this bucket + CDN only</text></g>
+              <g class="node ops"><rect x="120" y="30" width="140" height="52" rx="10"/><use href="#i-github" x="129" y="45" width="22" height="22"/><text class="n-name" x="205" y="52">GitHub</text><text class="n-sub" x="205" y="69">push to main</text></g>
+              <g class="node ops"><rect x="310" y="30" width="160" height="52" rx="10"/><use href="#i-actions" x="319" y="45" width="22" height="22"/><text class="n-name" x="405" y="52">GitHub Actions</text><text class="n-sub" x="405" y="69">OIDC · no stored keys</text></g>
+              <g class="node sec"><rect x="520" y="30" width="170" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_AWS-Identity-and-Access-Management_48.svg" x="529" y="45" width="22" height="22"/><text class="n-name" x="620" y="52">IAM deploy role</text><text class="n-sub" x="620" y="69">this bucket + CDN only</text></g>
               <path class="flow" d="M260,56 H308" marker-end="url(#ah5)"/>
               <path class="flow" d="M470,56 H518" marker-end="url(#ah5)"/>
               <text class="n-sub" x="494" y="48">assume</text>
@@ -755,25 +768,25 @@
               <path class="flow dash" d="M370,82 V178" marker-end="url(#ah5)"/>
               <text class="n-sub start" x="378" y="134">invalidate</text>
 
-              <g class="node"><rect x="20" y="200" width="100" height="52" rx="10"/><text class="n-name" x="70" y="222">Users</text><text class="n-sub" x="70" y="239">browser</text></g>
-              <g class="node net"><rect x="150" y="200" width="110" height="52" rx="10"/><text class="n-name" x="205" y="222">Route 53</text><text class="n-sub" x="205" y="239">optional domain</text></g>
-              <g class="node net"><rect x="290" y="180" width="160" height="92" rx="10"/><text class="n-name" x="370" y="206">CloudFront</text><text class="n-sub" x="370" y="223">HTTPS · security headers</text>
+              <g class="node"><rect x="20" y="200" width="100" height="52" rx="10"/><use href="#i-user" x="29" y="215" width="22" height="22"/><text class="n-name" x="85" y="222">Users</text><text class="n-sub" x="85" y="239">browser</text></g>
+              <g class="node net"><rect x="150" y="200" width="110" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-Route-53_48.svg" x="159" y="215" width="22" height="22"/><text class="n-name" x="220" y="222">Route 53</text><text class="n-sub" x="220" y="239">optional</text></g>
+              <g class="node net"><rect x="290" y="180" width="160" height="92" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-CloudFront_48.svg" x="299" y="199" width="22" height="22"/><text class="n-name" x="385" y="206">CloudFront</text><text class="n-sub" x="385" y="223">HTTPS · sec. headers</text>
                 <rect class="chip-sec" x="305" y="235" width="130" height="24" rx="6"/><text class="n-chip" x="370" y="251">OAC · 2 origins</text></g>
-              <g class="node data"><rect x="500" y="140" width="140" height="52" rx="10"/><text class="n-name" x="570" y="162">Amazon S3</text><text class="n-sub" x="570" y="179">private · versioned</text></g>
-              <g class="node net"><rect x="500" y="262" width="140" height="52" rx="10"/><text class="n-name" x="570" y="284">API Gateway</text><text class="n-sub" x="570" y="301">HTTP API · throttled</text></g>
-              <g class="node compute"><rect x="680" y="262" width="120" height="52" rx="10"/><text class="n-name" x="740" y="284">Lambda</text><text class="n-sub" x="740" y="301">Python · X-Ray</text></g>
-              <g class="node data"><rect x="840" y="262" width="140" height="52" rx="10"/><text class="n-name" x="910" y="284">DynamoDB</text><text class="n-sub" x="910" y="301">visit counter</text></g>
+              <g class="node data"><rect x="500" y="140" width="140" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-Simple-Storage-Service_48.svg" x="509" y="155" width="22" height="22"/><text class="n-name" x="585" y="162">Amazon S3</text><text class="n-sub" x="585" y="179">private · versioned</text></g>
+              <g class="node net"><rect x="500" y="262" width="150" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-API-Gateway_48.svg" x="509" y="277" width="22" height="22"/><text class="n-name" x="590" y="284">API Gateway</text><text class="n-sub" x="590" y="301">HTTP API · throttled</text></g>
+              <g class="node compute"><rect x="680" y="262" width="120" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_AWS-Lambda_48.svg" x="689" y="277" width="22" height="22"/><text class="n-name" x="755" y="284">Lambda</text><text class="n-sub" x="755" y="301">Python · X-Ray</text></g>
+              <g class="node data"><rect x="840" y="262" width="140" height="52" rx="10"/><image class="aws-icon" href="/assets/aws-icons/Arch_Amazon-DynamoDB_48.svg" x="849" y="277" width="22" height="22"/><text class="n-name" x="925" y="284">DynamoDB</text><text class="n-sub" x="925" y="301">visit counter</text></g>
               <path class="flow" d="M120,226 H148" marker-end="url(#ah5)"/>
               <path class="flow" d="M260,226 H288" marker-end="url(#ah5)"/>
               <path class="flow" d="M450,212 C474,212 476,166 498,166" marker-end="url(#ah5)"/>
               <path class="flow" d="M450,240 C474,240 476,288 498,288" marker-end="url(#ah5)"/>
               <text class="n-sub start" x="478" y="155">/*</text>
               <text class="n-sub start" x="462" y="314">/api/*</text>
-              <path class="flow" d="M640,288 H678" marker-end="url(#ah5)"/>
+              <path class="flow" d="M650,288 H678" marker-end="url(#ah5)"/>
               <path class="flow" d="M800,288 H838" marker-end="url(#ah5)"/>
 
               <rect class="obs" x="20" y="364" width="960" height="42" rx="10"/>
-              <text class="n-name" x="500" y="390">Terraform: every box above is code · AWS Budgets alert at $2/month</text>
+              <use class="bar-icon tf" href="#i-terraform" x="36" y="374" width="22" height="22"/><text class="n-name" x="500" y="390">Terraform: every box above is code · AWS Budgets alert at $2/month</text>
             </svg>
           </div>
         </figure>
